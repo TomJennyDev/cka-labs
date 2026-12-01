@@ -12,7 +12,7 @@
   --data:#7C46C4; --data-soft:#EEE4FA;
   --pkt:#DB8506; --pkt-soft:#FCEED6;
   --bad:#C93A35; --bad-soft:#FBE2E1;
-  --rm1:#2457D6; --rm2:#0C8770; --rm3:#7C46C4; --rm4:#C77405; --rm5:#B83D6E; --rm6:#1F7A99;
+  --mm1:#2457D6; --mm2:#0C8770; --mm3:#7C46C4; --mm4:#B8650A; --mm5:#B83D6E; --mm6:#1F7A99; --mm7:#C2410C; --mm8:#4D7C0F; --mm9:#5B5BD6; --mm10:#A0185A;
   --term-bg:#12223A; --term-fg:#DCE6F2; --term-dim:#8396AF; --term-acc:#F2B04A; --term-ok:#5BD3B5; --term-key:#9DBEFF; --term-bad:#FF8A84;
   --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
   --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -22,13 +22,13 @@
   --bg:#0A1320; --paper:#111D2E; --paper-2:#0D1828; --ink:#E2E9F2; --muted:#93A2B6; --line:#24344C;
   --accent:#86A8FF; --accent-soft:#1A2B4B; --node:#45C9AC; --node-soft:#11302B; --data:#BA90F2; --data-soft:#291F42;
   --pkt:#F4AD47; --pkt-soft:#3A2A10; --bad:#F2746E; --bad-soft:#3D1D1D;
-  --rm1:#86A8FF; --rm2:#45C9AC; --rm3:#BA90F2; --rm4:#F4AD47; --rm5:#F08BB4; --rm6:#6CC3E0;
+  --mm1:#86A8FF; --mm2:#45C9AC; --mm3:#BA90F2; --mm4:#F4AD47; --mm5:#F08BB4; --mm6:#6CC3E0; --mm7:#FB923C; --mm8:#A3D95B; --mm9:#A5A6F6; --mm10:#F472B6;
   --term-bg:#060D17; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A1320; --paper:#111D2E; --paper-2:#0D1828; --ink:#E2E9F2; --muted:#93A2B6; --line:#24344C;
   --accent:#86A8FF; --accent-soft:#1A2B4B; --node:#45C9AC; --node-soft:#11302B; --data:#BA90F2; --data-soft:#291F42;
   --pkt:#F4AD47; --pkt-soft:#3A2A10; --bad:#F2746E; --bad-soft:#3D1D1D;
-  --rm1:#86A8FF; --rm2:#45C9AC; --rm3:#BA90F2; --rm4:#F4AD47; --rm5:#F08BB4; --rm6:#6CC3E0;
+  --mm1:#86A8FF; --mm2:#45C9AC; --mm3:#BA90F2; --mm4:#F4AD47; --mm5:#F08BB4; --mm6:#6CC3E0; --mm7:#FB923C; --mm8:#A3D95B; --mm9:#A5A6F6; --mm10:#F472B6;
   --term-bg:#060D17; color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -648,63 +648,47 @@ ol.cycle li::before{content:counter(c);grid-row:span 3;font:600 12px var(--f-mon
 .chmap .c .ex{font:600 11px var(--f-mono);color:var(--muted)}
 .ts-wrap{display:grid;gap:14px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
 @media (max-width:860px){.ts-wrap{grid-template-columns:1fr}}
-/* 0.2 lộ trình mindmap */
+/* 0.2 mindmap khái niệm */
 .rm-how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.rm-bar{align-items:center;gap:8px 10px}.rm-sp{flex:1}
-.rm-stat{display:flex;flex-direction:column;min-width:86px;padding:4px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);position:relative;overflow:hidden}
-.rm-stat b{font:700 19px var(--f-display)}.rm-stat span{font-size:11.5px;color:var(--muted)}
-.rm-stat i,.mm-root i,.mm-pg i{display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--node) var(--p),var(--line) var(--p))}
-.rm-stat i{position:absolute;left:0;right:0;bottom:0;border-radius:0}
-.rm-fin{font-weight:600;color:var(--node)}
-.mm-wrap{overflow-x:auto;padding:6px 2px 10px;container-type:inline-size}
-.mm-row{display:flex;align-items:flex-start}
-.mm-row>.mm-node{flex:none}
-.mm-kids{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
-.mm-kids::before{content:"";position:absolute;left:0;top:19px;width:18px;border-top:2px solid var(--c,var(--line))}
-.mm-kids>li{position:relative;padding:3px 0 3px 18px}
-.mm-kids>li::before{content:"";position:absolute;left:0;top:19px;width:18px;border-top:2px solid var(--c,var(--line))}
-.mm-kids>li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--c,var(--line))}
-.mm-kids>li:first-child::after{top:19px}
-.mm-kids>li:last-child::after{bottom:auto;height:19px;border-bottom-left-radius:10px}
-.mm-kids>li:first-child:last-child::after{display:none}
-.mm-node{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 10px;font-size:13.5px;line-height:1.35;color:var(--ink);text-align:left}
-.mm-root{flex-direction:column;align-items:stretch;gap:3px;min-width:150px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px}
-.mm-root b{font:700 17px var(--f-display)}.mm-root span,.mm-root small{font-size:12px;color:var(--muted)}
-.mm-stage{flex-direction:column;align-items:flex-start;gap:3px;width:214px;position:relative;padding-right:34px !important;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--paper));padding:8px 12px 9px}
-.mm-stage b{font:700 15px var(--f-display);color:var(--c)}.mm-stage small{font-size:12px;color:var(--muted)}
-.mm-stage .mm-tg{position:absolute;top:6px;right:6px}
-.mm-wk{font:600 11px var(--f-mono);letter-spacing:.04em;color:var(--c);text-transform:uppercase}
-.mm-pg{display:flex;align-items:center;gap:8px;width:100%;font:600 11.5px var(--f-mono);color:var(--muted)}.mm-pg i{flex:1;--node:var(--c)}
-.mm-stage.full{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-.mm-ls{width:248px;padding:4px 6px 4px 5px}
-.mm-ls a{flex:1;color:var(--ink);text-decoration:none;font-weight:500}.mm-ls a:hover{color:var(--c);text-decoration:underline}
-.mm-ls .n{font:600 11px var(--f-mono);color:var(--muted);margin-right:6px}
-.mm-ls.ok{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
-.mm-ls.due{border-color:var(--pkt);border-style:dashed}
-.mm-tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:var(--paper);color:var(--paper);font:700 13px/1 var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
-.mm-tick[aria-pressed="true"]{background:var(--c)}
-.mm-tg{flex:none;min-width:26px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);font:600 11.5px var(--f-mono);cursor:pointer;padding:0 5px}
-.mm-tg:hover,.mm-tick:hover{border-color:var(--c)}
-.mm-due,.mm-next{flex:none;font:600 10.5px var(--f-mono);padding:2px 6px;border-radius:5px;background:var(--pkt-soft);color:var(--pkt)}
-.mm-next{background:var(--paper-2);color:var(--muted)}
-.mm-hook{max-width:270px;font-size:12.8px;border-color:color-mix(in srgb,var(--c) 35%,var(--line));background:var(--paper-2);cursor:default}
-.mm-hook.hid{color:var(--muted);font-style:italic;border-style:dashed;cursor:pointer}
-#rmMap.recall .mm-hook{cursor:pointer}
-.mm-grade{gap:6px;flex-wrap:wrap;border-color:var(--pkt);background:var(--pkt-soft);font-size:12.5px}.mm-grade .btn{padding:3px 9px;font-size:12.5px}
-.mm-px{flex-wrap:wrap;gap:4px 10px;max-width:248px;border-style:dashed;font-size:12.5px}
-.mm-px span{font:600 11px var(--f-mono);color:var(--c);text-transform:uppercase}
-.mm-px a{color:var(--accent)}
-@container (max-width:760px){
-  .mm-rootrow,.mm-rootrow .mm-row{flex-direction:column;align-items:stretch}
-  .mm-root{align-self:flex-start}
-  .mm-kids{padding:6px 0 0 0;margin-left:14px}
-  .mm-kids::before{display:none}
-  .mm-kids>li{padding:4px 0 4px 20px}
-  .mm-kids>li:first-child::after{top:0}
-  .mm-kids>li:first-child:last-child::after{display:block}
-  .mm-row>.mm-node{flex:initial}
-  .mm-stage,.mm-ls,.mm-hook,.mm-px{width:auto;max-width:none;align-self:stretch}
-}
+.mm-bar{align-items:flex-end;gap:8px 10px;margin:0}
+.mm-q{flex:1 1 220px}.mm-q input{width:100%}
+.mm-zoom{display:flex}.mm-zoom .btn{border-radius:0;margin-left:-1px}.mm-zoom .btn:first-child{border-radius:8px 0 0 8px}.mm-zoom .btn:last-child{border-radius:0 8px 8px 0}
+.mm-due{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:28px}
+.mm-map{position:relative;height:min(74vh,700px);min-height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/22px 22px,var(--paper-2)}
+.mm-map.pan{cursor:grabbing}
+.mm-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mm-hint{margin:-4px 0 0;font-size:12px;color:var(--muted)}
+.mm-l{fill:none;stroke:var(--bc);opacity:.85}
+.mm-n{cursor:pointer;transition:opacity .2s}
+.mm-n>rect{fill:var(--paper);stroke:var(--bc);stroke-width:1.6}
+.mm-n>text{fill:var(--ink);font-family:var(--f-body);pointer-events:none}
+.mm-n.d0>rect{fill:var(--ink);stroke:none}.mm-n.d0>text{fill:var(--paper);font-weight:700;font-size:18px}
+.mm-n.d1>rect{fill:var(--bc);stroke:none}.mm-n.d1>text{fill:#fff;font-weight:700;font-size:14.5px}
+:root[data-theme="dark"] .mm-n.d1>text{fill:#0A1320}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mm-n.d1>text{fill:#0A1320}}
+.mm-n.d2>text{font-weight:500;font-size:13.5px}
+.mm-n.d3>rect{fill:color-mix(in srgb,var(--bc) 8%,var(--paper));stroke-width:1.1}.mm-n.d3>text{font-size:12.5px}
+.mm-n:hover>rect,.mm-n:focus-visible>rect{stroke-width:2.6}
+.mm-n:focus{outline:none}.mm-n:focus-visible>rect{stroke:var(--accent)}
+.mm-n.sel>rect{stroke-width:3.4;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--bc) 45%,transparent))}
+.mm-n.d2.sel>rect,.mm-n.d3.sel>rect{fill:color-mix(in srgb,var(--bc) 18%,var(--paper))}
+.mm-n.rel>rect{stroke-dasharray:5 3;stroke-width:2.4}
+.mm-n.dim{opacity:.3}
+.mm-n.hid>rect{stroke-dasharray:4 3;fill:var(--paper-2)}.mm-n.hid>text{fill:var(--muted);font-weight:700}
+.mm-n.due>rect{stroke:var(--pkt);stroke-width:4;paint-order:stroke}
+.mm-tg circle{fill:var(--paper);stroke:var(--bc);stroke-width:1.5}.mm-tg text{fill:var(--bc);font:700 11px var(--f-mono);pointer-events:none}
+.mm-tg:hover circle{fill:color-mix(in srgb,var(--bc) 15%,var(--paper))}
+.mm-r{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 4;opacity:.55}
+.mm-r.on{stroke:var(--ink);stroke-width:1.8;opacity:.9}
+.mm-rt{font:600 11.5px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.mm-panel{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.mm-panel h3{margin:0;font-size:18px}.mm-panel p{margin:0}
+.mm-sec{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mm-chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--bc);background:color-mix(in srgb,var(--bc) 10%,var(--paper));color:var(--ink);border-radius:999px;padding:3px 10px;font:500 12.5px var(--f-body);cursor:pointer;align-self:flex-start}
+.mm-chip i{font-style:normal;color:var(--muted);font-size:11.5px}
+span.mm-chip{cursor:default;font-weight:600}
+@media (max-width:600px){.mm-map{height:62vh;min-height:360px}}
 /* 4.1 hành trình request */
 .rf-g rect{transition:stroke .25s,fill .25s}
 .rf-g.on rect{stroke:var(--accent);stroke-width:2.6}
@@ -845,7 +829,7 @@ pre.code.rf-ev{font-size:11.8px;line-height:1.55;max-height:420px;overflow:auto;
 
   <div class="panel">
       <h3>Lộ trình 6 tuần</h3>
-      <p class="small muted" style="margin:0 0 8px">Cùng 6 giai đoạn với <a href="#roadmap" data-go="roadmap">bài 0.2 Lộ trình mindmap</a>, nơi bạn tick tiến độ và ôn theo lịch.</p>
+      <p class="small muted" style="margin:0 0 8px">Mỗi tuần ứng với các nhánh cùng số tuần trên <a href="#roadmap" data-go="roadmap">bài 0.2 Mindmap khái niệm</a>.</p>
       <ol class="plan">
         <li><span class="wk">Tuần 1</span><div><b>Nền móng.</b> Kỳ thi và đề cương, kiến trúc cluster, một Pod ra đời, Linux bên dưới, controller, kết nối TLS. Dựng cluster 3 node, đọc 4 static Pod manifest, dùng <code>crictl</code>, <code>journalctl -u kubelet</code>.</div></li>
         <li><span class="wk">Tuần 2</span><div><b>Workload & ứng dụng.</b> Container, image, chọn loại workload, Pod nhiều container, Job/CronJob, ConfigMap/Secret, probes, rollout/rollback.</div></li>
@@ -857,26 +841,44 @@ pre.code.rf-ev{font-size:11.8px;line-height:1.55;max-height:420px;overflow:auto;
   </div>
 </section>
 
-<!-- ============ 0.2 Lộ trình mindmap ============ -->
+<!-- ============ 0.2 Mindmap khái niệm ============ -->
 <section class="view" data-view="roadmap" hidden>
   <header class="vh">
-    <p class="eyebrow">Bắt đầu · lộ trình</p>
-    <h2>Lộ trình mindmap: 6 giai đoạn, 41 bài</h2>
-    <p class="lead">Toàn bộ chương trình trên một bản đồ: mỗi nhánh là một tuần, mỗi bài có vài chốt nhớ ngắn. Tick ✓ khi học xong (đồng bộ với nút "Đã học" cuối bài), rồi dùng chế độ ôn để nhớ lâu.</p>
+    <p class="eyebrow">Bắt đầu · bản đồ khái niệm</p>
+    <h2>Mindmap khái niệm Kubernetes</h2>
+    <p class="lead">Mọi khái niệm của Kubernetes trên một bản đồ: 10 nhánh đánh số theo thứ tự học, mỗi nhánh tách ra thành các khái niệm con. Bấm một khái niệm để xem định nghĩa, lệnh đáng nhớ và các khái niệm nó nối tới (đường nét đứt): nhớ theo quan hệ sẽ lâu hơn nhớ từng mục rời.</p>
   </header>
-  <div class="panel">
-    <h3>Cách dùng để nhớ lâu</h3>
-    <ol class="rm-how">
-      <li><b>Học rồi tick.</b> Bấm tên bài để mở, học xong bấm ô tròn trước tên bài. Nút "Học tiếp" luôn trỏ tới bài đầu tiên chưa học.</li>
-      <li><b>Nhớ lại trước khi xem.</b> Bật "Chế độ ôn": chốt nhớ bị che. Tự nói ra từng ý rồi mới bấm lật. Cố nhớ lại giữ kiến thức lâu hơn nhiều so với đọc lại.</li>
-      <li><b>Ôn theo lịch giãn dần.</b> Lật hết thì chấm "Nhớ hết" hoặc "Quên vài ý". Học xong thì hẹn ôn sau 1 ngày; mỗi lần nhớ hết, lần sau giãn ra 3 → 7 → 14 → 30 ngày; quên thì quay về 1 ngày. Mỗi ngày chỉ cần bấm "Ôn … bài đến hạn".</li>
-      <li><b>Cuối tuần tự vẽ lại.</b> Gập nhánh tuần đó, vẽ ra giấy những gì còn nhớ, rồi mở ra so.</li>
-    </ol>
-    <p class="small muted" style="margin:6px 0 0">Tiến độ và lịch ôn lưu trong trình duyệt này (localStorage); đổi máy hoặc xóa dữ liệu trang thì mất.</p>
+  <div class="panel col" id="mmBox">
+    <div class="controls mm-bar">
+      <label class="f mm-q">Tìm khái niệm<input id="mmQ" list="mmList" type="search" placeholder="Service, taint, PVC…" autocomplete="off"><datalist id="mmList"></datalist></label>
+      <div class="mm-zoom" role="group" aria-label="Phóng to, thu nhỏ"><button class="btn" type="button" data-mm="out" aria-label="Thu nhỏ">−</button><button class="btn" type="button" data-mm="fit">Vừa khung</button><button class="btn" type="button" data-mm="in" aria-label="Phóng to">+</button></div>
+      <button class="btn" type="button" data-mm="open">Mở hết</button><button class="btn" type="button" data-mm="close">Chỉ nhánh chính</button>
+      <label class="check"><input type="checkbox" id="mmAll"> Mọi quan hệ</label>
+      <label class="check"><input type="checkbox" id="mmRec"> Chế độ ôn (che tên)</label>
+    </div>
+    <div class="mm-due" id="mmDue"></div>
+    <div class="mm-map" id="mmMap"><svg id="mmSvg" aria-label="Mindmap khái niệm Kubernetes"><g id="mmVp"></g></svg></div>
+    <p class="mm-hint">Kéo để di chuyển · Ctrl + cuộn hoặc chụm hai ngón để phóng to · bấm vòng tròn có số để mở nhánh con.</p>
+    <div class="mm-panel" id="mmPanel" aria-live="polite"></div>
   </div>
-  <div class="panel col" id="rmMap">
-    <div class="controls rm-bar" id="rmBar" style="margin:0"></div>
-    <div class="mm-wrap" id="rmTree"></div>
+  <div class="split even">
+    <div class="panel">
+      <h3>Đọc bản đồ thế nào</h3>
+      <ul class="rm-how">
+        <li><b>Số trên nhánh là thứ tự học</b>, đi theo chiều kim đồng hồ: bên phải từ trên xuống (1–5), rồi bên trái từ dưới lên (6–10). Mỗi nhánh ghi tuần học tương ứng với lộ trình 6 tuần ở bài 0.1.</li>
+        <li><b>Đường liền</b> nối khái niệm cha với con ("gồm"). <b>Đường nét đứt</b> hiện khi chọn một khái niệm: nối tới khái niệm ở nhánh khác mà nó tác động, kèm nhãn quan hệ (ví dụ Service → Label & selector: "chọn Pod bằng selector").</li>
+        <li>Bật <b>Mọi quan hệ</b> để thấy cả mạng lưới: chỗ nhiều đường đứt dồn về (Pod, Service, scheduler) là khái niệm trung tâm, nên nắm chắc trước.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Cách dùng để nhớ lâu</h3>
+      <ol class="rm-how">
+        <li><b>Nhớ lại trước khi xem.</b> Bật "Chế độ ôn": tên khái niệm bị che thành "?". Nhìn vị trí và nhánh, tự gọi tên và nói định nghĩa, rồi bấm để lật.</li>
+        <li><b>Ôn theo nhánh, giãn dần.</b> Bấm một nhánh → "Ôn nhánh này" → lật hết → chấm "Nhớ hết" hoặc "Quên vài ý". Nhớ hết thì lần sau giãn ra 3 → 7 → 14 → 30 ngày; quên thì ôn lại sau 1 ngày. Nhánh đến hạn hiện ngay trên bản đồ.</li>
+        <li><b>Tự vẽ lại.</b> Cuối mỗi tuần, vẽ nhánh của tuần đó ra giấy kèm đường quan hệ, rồi so với bản đồ.</li>
+      </ol>
+      <p class="small muted" style="margin:6px 0 0">Lịch ôn và trạng thái mở/gập lưu trong trình duyệt này; đổi máy hoặc xóa dữ liệu trang thì mất.</p>
+    </div>
   </div>
 </section>
 
@@ -3319,7 +3321,7 @@ function addCopy(wrap, pre) {
 /* Trang lý thuyết = 9 chương + tra cứu. Mỗi chương gom một domain thi; mỗi bài là một section data-view.
    ls: [id view, tên bài]. MODULES là danh sách phẳng các bài (giữ tên cũ cho code khác dùng). */
 const CHAPTERS = [
-  { id: "c0", n: "0", t: "Bắt đầu", d: "Hai kỳ thi, đề cương và cách học trang này.", ex: "CKA · CKAD", ls: [["overview", "Cách học & lộ trình"], ["roadmap", "Lộ trình mindmap"], ["exam", "Kỳ thi & mẹo làm bài"], ["ckadcur", "Đề cương CKA & CKAD"]] },
+  { id: "c0", n: "0", t: "Bắt đầu", d: "Hai kỳ thi, đề cương và cách học trang này.", ex: "CKA · CKAD", ls: [["overview", "Cách học & lộ trình"], ["roadmap", "Mindmap khái niệm"], ["exam", "Kỳ thi & mẹo làm bài"], ["ckadcur", "Đề cương CKA & CKAD"]] },
   { id: "c1", n: "1", t: "Kiến trúc & cơ chế", d: "Cluster gồm gì, một Pod ra đời thế nào, Linux bên dưới, controller và các kết nối có mã hóa.", ex: "CKA Architecture 25% · nền cho mọi domain", ls: [["arch", "Kiến trúc cluster"], ["flow", "Một Pod ra đời"], ["linux", "Bên trong Linux"], ["mech", "Cơ chế controller"], ["wire", "Giao tiếp & mã hóa"]] },
   { id: "c2", n: "2", t: "Workload & ứng dụng", d: "Đóng gói, chọn loại workload, cấu hình, giữ app sống và cập nhật phiên bản.", ex: "CKA Workloads 15% · CKAD Build 20%, Deployment 20%", ls: [["container", "Container là gì"], ["image", "Container image & API"], ["kinds", "Chọn loại workload"], ["multi", "Pod nhiều container"], ["jobs", "Job & CronJob"], ["config", "ConfigMap & Secret"], ["probes", "Probe & tự phục hồi"], ["workloads", "Triển khai & cập nhật"]] },
   { id: "c3", n: "3", t: "Scheduling & tài nguyên", d: "Pod chạy ở node nào (label, affinity, taint & toleration), xin bao nhiêu CPU/RAM, bị giới hạn ở đâu và scale ra sao.", ex: "CKA Workloads 15% · CKAD Environment 25%", ls: [["sched", "Scheduler, taint & affinity"], ["perf", "Requests, limits & QoS"], ["scale", "Scaling, quota & ước lượng node"]] },

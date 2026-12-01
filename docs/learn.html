@@ -17,7 +17,7 @@
   --data:#7C46C4; --data-soft:#EEE4FA;
   --pkt:#DB8506; --pkt-soft:#FCEED6;
   --bad:#C93A35; --bad-soft:#FBE2E1;
-  --rm1:#2457D6; --rm2:#0C8770; --rm3:#7C46C4; --rm4:#C77405; --rm5:#B83D6E; --rm6:#1F7A99;
+  --mm1:#2457D6; --mm2:#0C8770; --mm3:#7C46C4; --mm4:#B8650A; --mm5:#B83D6E; --mm6:#1F7A99; --mm7:#C2410C; --mm8:#4D7C0F; --mm9:#5B5BD6; --mm10:#A0185A;
   --term-bg:#12223A; --term-fg:#DCE6F2; --term-dim:#8396AF; --term-acc:#F2B04A; --term-ok:#5BD3B5; --term-key:#9DBEFF; --term-bad:#FF8A84;
   --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
   --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -27,13 +27,13 @@
   --bg:#0A1320; --paper:#111D2E; --paper-2:#0D1828; --ink:#E2E9F2; --muted:#93A2B6; --line:#24344C;
   --accent:#86A8FF; --accent-soft:#1A2B4B; --node:#45C9AC; --node-soft:#11302B; --data:#BA90F2; --data-soft:#291F42;
   --pkt:#F4AD47; --pkt-soft:#3A2A10; --bad:#F2746E; --bad-soft:#3D1D1D;
-  --rm1:#86A8FF; --rm2:#45C9AC; --rm3:#BA90F2; --rm4:#F4AD47; --rm5:#F08BB4; --rm6:#6CC3E0;
+  --mm1:#86A8FF; --mm2:#45C9AC; --mm3:#BA90F2; --mm4:#F4AD47; --mm5:#F08BB4; --mm6:#6CC3E0; --mm7:#FB923C; --mm8:#A3D95B; --mm9:#A5A6F6; --mm10:#F472B6;
   --term-bg:#060D17; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A1320; --paper:#111D2E; --paper-2:#0D1828; --ink:#E2E9F2; --muted:#93A2B6; --line:#24344C;
   --accent:#86A8FF; --accent-soft:#1A2B4B; --node:#45C9AC; --node-soft:#11302B; --data:#BA90F2; --data-soft:#291F42;
   --pkt:#F4AD47; --pkt-soft:#3A2A10; --bad:#F2746E; --bad-soft:#3D1D1D;
-  --rm1:#86A8FF; --rm2:#45C9AC; --rm3:#BA90F2; --rm4:#F4AD47; --rm5:#F08BB4; --rm6:#6CC3E0;
+  --mm1:#86A8FF; --mm2:#45C9AC; --mm3:#BA90F2; --mm4:#F4AD47; --mm5:#F08BB4; --mm6:#6CC3E0; --mm7:#FB923C; --mm8:#A3D95B; --mm9:#A5A6F6; --mm10:#F472B6;
   --term-bg:#060D17; color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -653,63 +653,47 @@ ol.cycle li::before{content:counter(c);grid-row:span 3;font:600 12px var(--f-mon
 .chmap .c .ex{font:600 11px var(--f-mono);color:var(--muted)}
 .ts-wrap{display:grid;gap:14px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
 @media (max-width:860px){.ts-wrap{grid-template-columns:1fr}}
-/* 0.2 lộ trình mindmap */
+/* 0.2 mindmap khái niệm */
 .rm-how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.rm-bar{align-items:center;gap:8px 10px}.rm-sp{flex:1}
-.rm-stat{display:flex;flex-direction:column;min-width:86px;padding:4px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);position:relative;overflow:hidden}
-.rm-stat b{font:700 19px var(--f-display)}.rm-stat span{font-size:11.5px;color:var(--muted)}
-.rm-stat i,.mm-root i,.mm-pg i{display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--node) var(--p),var(--line) var(--p))}
-.rm-stat i{position:absolute;left:0;right:0;bottom:0;border-radius:0}
-.rm-fin{font-weight:600;color:var(--node)}
-.mm-wrap{overflow-x:auto;padding:6px 2px 10px;container-type:inline-size}
-.mm-row{display:flex;align-items:flex-start}
-.mm-row>.mm-node{flex:none}
-.mm-kids{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
-.mm-kids::before{content:"";position:absolute;left:0;top:19px;width:18px;border-top:2px solid var(--c,var(--line))}
-.mm-kids>li{position:relative;padding:3px 0 3px 18px}
-.mm-kids>li::before{content:"";position:absolute;left:0;top:19px;width:18px;border-top:2px solid var(--c,var(--line))}
-.mm-kids>li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--c,var(--line))}
-.mm-kids>li:first-child::after{top:19px}
-.mm-kids>li:last-child::after{bottom:auto;height:19px;border-bottom-left-radius:10px}
-.mm-kids>li:first-child:last-child::after{display:none}
-.mm-node{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 10px;font-size:13.5px;line-height:1.35;color:var(--ink);text-align:left}
-.mm-root{flex-direction:column;align-items:stretch;gap:3px;min-width:150px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px}
-.mm-root b{font:700 17px var(--f-display)}.mm-root span,.mm-root small{font-size:12px;color:var(--muted)}
-.mm-stage{flex-direction:column;align-items:flex-start;gap:3px;width:214px;position:relative;padding-right:34px !important;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--paper));padding:8px 12px 9px}
-.mm-stage b{font:700 15px var(--f-display);color:var(--c)}.mm-stage small{font-size:12px;color:var(--muted)}
-.mm-stage .mm-tg{position:absolute;top:6px;right:6px}
-.mm-wk{font:600 11px var(--f-mono);letter-spacing:.04em;color:var(--c);text-transform:uppercase}
-.mm-pg{display:flex;align-items:center;gap:8px;width:100%;font:600 11.5px var(--f-mono);color:var(--muted)}.mm-pg i{flex:1;--node:var(--c)}
-.mm-stage.full{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-.mm-ls{width:248px;padding:4px 6px 4px 5px}
-.mm-ls a{flex:1;color:var(--ink);text-decoration:none;font-weight:500}.mm-ls a:hover{color:var(--c);text-decoration:underline}
-.mm-ls .n{font:600 11px var(--f-mono);color:var(--muted);margin-right:6px}
-.mm-ls.ok{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
-.mm-ls.due{border-color:var(--pkt);border-style:dashed}
-.mm-tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:var(--paper);color:var(--paper);font:700 13px/1 var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
-.mm-tick[aria-pressed="true"]{background:var(--c)}
-.mm-tg{flex:none;min-width:26px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);font:600 11.5px var(--f-mono);cursor:pointer;padding:0 5px}
-.mm-tg:hover,.mm-tick:hover{border-color:var(--c)}
-.mm-due,.mm-next{flex:none;font:600 10.5px var(--f-mono);padding:2px 6px;border-radius:5px;background:var(--pkt-soft);color:var(--pkt)}
-.mm-next{background:var(--paper-2);color:var(--muted)}
-.mm-hook{max-width:270px;font-size:12.8px;border-color:color-mix(in srgb,var(--c) 35%,var(--line));background:var(--paper-2);cursor:default}
-.mm-hook.hid{color:var(--muted);font-style:italic;border-style:dashed;cursor:pointer}
-#rmMap.recall .mm-hook{cursor:pointer}
-.mm-grade{gap:6px;flex-wrap:wrap;border-color:var(--pkt);background:var(--pkt-soft);font-size:12.5px}.mm-grade .btn{padding:3px 9px;font-size:12.5px}
-.mm-px{flex-wrap:wrap;gap:4px 10px;max-width:248px;border-style:dashed;font-size:12.5px}
-.mm-px span{font:600 11px var(--f-mono);color:var(--c);text-transform:uppercase}
-.mm-px a{color:var(--accent)}
-@container (max-width:760px){
-  .mm-rootrow,.mm-rootrow .mm-row{flex-direction:column;align-items:stretch}
-  .mm-root{align-self:flex-start}
-  .mm-kids{padding:6px 0 0 0;margin-left:14px}
-  .mm-kids::before{display:none}
-  .mm-kids>li{padding:4px 0 4px 20px}
-  .mm-kids>li:first-child::after{top:0}
-  .mm-kids>li:first-child:last-child::after{display:block}
-  .mm-row>.mm-node{flex:initial}
-  .mm-stage,.mm-ls,.mm-hook,.mm-px{width:auto;max-width:none;align-self:stretch}
-}
+.mm-bar{align-items:flex-end;gap:8px 10px;margin:0}
+.mm-q{flex:1 1 220px}.mm-q input{width:100%}
+.mm-zoom{display:flex}.mm-zoom .btn{border-radius:0;margin-left:-1px}.mm-zoom .btn:first-child{border-radius:8px 0 0 8px}.mm-zoom .btn:last-child{border-radius:0 8px 8px 0}
+.mm-due{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:28px}
+.mm-map{position:relative;height:min(74vh,700px);min-height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/22px 22px,var(--paper-2)}
+.mm-map.pan{cursor:grabbing}
+.mm-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mm-hint{margin:-4px 0 0;font-size:12px;color:var(--muted)}
+.mm-l{fill:none;stroke:var(--bc);opacity:.85}
+.mm-n{cursor:pointer;transition:opacity .2s}
+.mm-n>rect{fill:var(--paper);stroke:var(--bc);stroke-width:1.6}
+.mm-n>text{fill:var(--ink);font-family:var(--f-body);pointer-events:none}
+.mm-n.d0>rect{fill:var(--ink);stroke:none}.mm-n.d0>text{fill:var(--paper);font-weight:700;font-size:18px}
+.mm-n.d1>rect{fill:var(--bc);stroke:none}.mm-n.d1>text{fill:#fff;font-weight:700;font-size:14.5px}
+:root[data-theme="dark"] .mm-n.d1>text{fill:#0A1320}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mm-n.d1>text{fill:#0A1320}}
+.mm-n.d2>text{font-weight:500;font-size:13.5px}
+.mm-n.d3>rect{fill:color-mix(in srgb,var(--bc) 8%,var(--paper));stroke-width:1.1}.mm-n.d3>text{font-size:12.5px}
+.mm-n:hover>rect,.mm-n:focus-visible>rect{stroke-width:2.6}
+.mm-n:focus{outline:none}.mm-n:focus-visible>rect{stroke:var(--accent)}
+.mm-n.sel>rect{stroke-width:3.4;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--bc) 45%,transparent))}
+.mm-n.d2.sel>rect,.mm-n.d3.sel>rect{fill:color-mix(in srgb,var(--bc) 18%,var(--paper))}
+.mm-n.rel>rect{stroke-dasharray:5 3;stroke-width:2.4}
+.mm-n.dim{opacity:.3}
+.mm-n.hid>rect{stroke-dasharray:4 3;fill:var(--paper-2)}.mm-n.hid>text{fill:var(--muted);font-weight:700}
+.mm-n.due>rect{stroke:var(--pkt);stroke-width:4;paint-order:stroke}
+.mm-tg circle{fill:var(--paper);stroke:var(--bc);stroke-width:1.5}.mm-tg text{fill:var(--bc);font:700 11px var(--f-mono);pointer-events:none}
+.mm-tg:hover circle{fill:color-mix(in srgb,var(--bc) 15%,var(--paper))}
+.mm-r{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 4;opacity:.55}
+.mm-r.on{stroke:var(--ink);stroke-width:1.8;opacity:.9}
+.mm-rt{font:600 11.5px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.mm-panel{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.mm-panel h3{margin:0;font-size:18px}.mm-panel p{margin:0}
+.mm-sec{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mm-chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--bc);background:color-mix(in srgb,var(--bc) 10%,var(--paper));color:var(--ink);border-radius:999px;padding:3px 10px;font:500 12.5px var(--f-body);cursor:pointer;align-self:flex-start}
+.mm-chip i{font-style:normal;color:var(--muted);font-size:11.5px}
+span.mm-chip{cursor:default;font-weight:600}
+@media (max-width:600px){.mm-map{height:62vh;min-height:360px}}
 /* 4.1 hành trình request */
 .rf-g rect{transition:stroke .25s,fill .25s}
 .rf-g.on rect{stroke:var(--accent);stroke-width:2.6}
@@ -854,7 +838,7 @@ pre.code.rf-ev{font-size:11.8px;line-height:1.55;max-height:420px;overflow:auto;
 
   <div class="panel">
       <h3>Lộ trình 6 tuần</h3>
-      <p class="small muted" style="margin:0 0 8px">Cùng 6 giai đoạn với <a href="#roadmap" data-go="roadmap">bài 0.2 Lộ trình mindmap</a>, nơi bạn tick tiến độ và ôn theo lịch.</p>
+      <p class="small muted" style="margin:0 0 8px">Mỗi tuần ứng với các nhánh cùng số tuần trên <a href="#roadmap" data-go="roadmap">bài 0.2 Mindmap khái niệm</a>.</p>
       <ol class="plan">
         <li><span class="wk">Tuần 1</span><div><b>Nền móng.</b> Kỳ thi và đề cương, kiến trúc cluster, một Pod ra đời, Linux bên dưới, controller, kết nối TLS. Dựng cluster 3 node, đọc 4 static Pod manifest, dùng <code>crictl</code>, <code>journalctl -u kubelet</code>.</div></li>
         <li><span class="wk">Tuần 2</span><div><b>Workload & ứng dụng.</b> Container, image, chọn loại workload, Pod nhiều container, Job/CronJob, ConfigMap/Secret, probes, rollout/rollback.</div></li>
@@ -866,26 +850,44 @@ pre.code.rf-ev{font-size:11.8px;line-height:1.55;max-height:420px;overflow:auto;
   </div>
 </section>
 
-<!-- ============ 0.2 Lộ trình mindmap ============ -->
+<!-- ============ 0.2 Mindmap khái niệm ============ -->
 <section class="view" data-view="roadmap" hidden>
   <header class="vh">
-    <p class="eyebrow">Bắt đầu · lộ trình</p>
-    <h2>Lộ trình mindmap: 6 giai đoạn, 41 bài</h2>
-    <p class="lead">Toàn bộ chương trình trên một bản đồ: mỗi nhánh là một tuần, mỗi bài có vài chốt nhớ ngắn. Tick ✓ khi học xong (đồng bộ với nút "Đã học" cuối bài), rồi dùng chế độ ôn để nhớ lâu.</p>
+    <p class="eyebrow">Bắt đầu · bản đồ khái niệm</p>
+    <h2>Mindmap khái niệm Kubernetes</h2>
+    <p class="lead">Mọi khái niệm của Kubernetes trên một bản đồ: 10 nhánh đánh số theo thứ tự học, mỗi nhánh tách ra thành các khái niệm con. Bấm một khái niệm để xem định nghĩa, lệnh đáng nhớ và các khái niệm nó nối tới (đường nét đứt): nhớ theo quan hệ sẽ lâu hơn nhớ từng mục rời.</p>
   </header>
-  <div class="panel">
-    <h3>Cách dùng để nhớ lâu</h3>
-    <ol class="rm-how">
-      <li><b>Học rồi tick.</b> Bấm tên bài để mở, học xong bấm ô tròn trước tên bài. Nút "Học tiếp" luôn trỏ tới bài đầu tiên chưa học.</li>
-      <li><b>Nhớ lại trước khi xem.</b> Bật "Chế độ ôn": chốt nhớ bị che. Tự nói ra từng ý rồi mới bấm lật. Cố nhớ lại giữ kiến thức lâu hơn nhiều so với đọc lại.</li>
-      <li><b>Ôn theo lịch giãn dần.</b> Lật hết thì chấm "Nhớ hết" hoặc "Quên vài ý". Học xong thì hẹn ôn sau 1 ngày; mỗi lần nhớ hết, lần sau giãn ra 3 → 7 → 14 → 30 ngày; quên thì quay về 1 ngày. Mỗi ngày chỉ cần bấm "Ôn … bài đến hạn".</li>
-      <li><b>Cuối tuần tự vẽ lại.</b> Gập nhánh tuần đó, vẽ ra giấy những gì còn nhớ, rồi mở ra so.</li>
-    </ol>
-    <p class="small muted" style="margin:6px 0 0">Tiến độ và lịch ôn lưu trong trình duyệt này (localStorage); đổi máy hoặc xóa dữ liệu trang thì mất.</p>
+  <div class="panel col" id="mmBox">
+    <div class="controls mm-bar">
+      <label class="f mm-q">Tìm khái niệm<input id="mmQ" list="mmList" type="search" placeholder="Service, taint, PVC…" autocomplete="off"><datalist id="mmList"></datalist></label>
+      <div class="mm-zoom" role="group" aria-label="Phóng to, thu nhỏ"><button class="btn" type="button" data-mm="out" aria-label="Thu nhỏ">−</button><button class="btn" type="button" data-mm="fit">Vừa khung</button><button class="btn" type="button" data-mm="in" aria-label="Phóng to">+</button></div>
+      <button class="btn" type="button" data-mm="open">Mở hết</button><button class="btn" type="button" data-mm="close">Chỉ nhánh chính</button>
+      <label class="check"><input type="checkbox" id="mmAll"> Mọi quan hệ</label>
+      <label class="check"><input type="checkbox" id="mmRec"> Chế độ ôn (che tên)</label>
+    </div>
+    <div class="mm-due" id="mmDue"></div>
+    <div class="mm-map" id="mmMap"><svg id="mmSvg" aria-label="Mindmap khái niệm Kubernetes"><g id="mmVp"></g></svg></div>
+    <p class="mm-hint">Kéo để di chuyển · Ctrl + cuộn hoặc chụm hai ngón để phóng to · bấm vòng tròn có số để mở nhánh con.</p>
+    <div class="mm-panel" id="mmPanel" aria-live="polite"></div>
   </div>
-  <div class="panel col" id="rmMap">
-    <div class="controls rm-bar" id="rmBar" style="margin:0"></div>
-    <div class="mm-wrap" id="rmTree"></div>
+  <div class="split even">
+    <div class="panel">
+      <h3>Đọc bản đồ thế nào</h3>
+      <ul class="rm-how">
+        <li><b>Số trên nhánh là thứ tự học</b>, đi theo chiều kim đồng hồ: bên phải từ trên xuống (1–5), rồi bên trái từ dưới lên (6–10). Mỗi nhánh ghi tuần học tương ứng với lộ trình 6 tuần ở bài 0.1.</li>
+        <li><b>Đường liền</b> nối khái niệm cha với con ("gồm"). <b>Đường nét đứt</b> hiện khi chọn một khái niệm: nối tới khái niệm ở nhánh khác mà nó tác động, kèm nhãn quan hệ (ví dụ Service → Label & selector: "chọn Pod bằng selector").</li>
+        <li>Bật <b>Mọi quan hệ</b> để thấy cả mạng lưới: chỗ nhiều đường đứt dồn về (Pod, Service, scheduler) là khái niệm trung tâm, nên nắm chắc trước.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Cách dùng để nhớ lâu</h3>
+      <ol class="rm-how">
+        <li><b>Nhớ lại trước khi xem.</b> Bật "Chế độ ôn": tên khái niệm bị che thành "?". Nhìn vị trí và nhánh, tự gọi tên và nói định nghĩa, rồi bấm để lật.</li>
+        <li><b>Ôn theo nhánh, giãn dần.</b> Bấm một nhánh → "Ôn nhánh này" → lật hết → chấm "Nhớ hết" hoặc "Quên vài ý". Nhớ hết thì lần sau giãn ra 3 → 7 → 14 → 30 ngày; quên thì ôn lại sau 1 ngày. Nhánh đến hạn hiện ngay trên bản đồ.</li>
+        <li><b>Tự vẽ lại.</b> Cuối mỗi tuần, vẽ nhánh của tuần đó ra giấy kèm đường quan hệ, rồi so với bản đồ.</li>
+      </ol>
+      <p class="small muted" style="margin:6px 0 0">Lịch ôn và trạng thái mở/gập lưu trong trình duyệt này; đổi máy hoặc xóa dữ liệu trang thì mất.</p>
+    </div>
   </div>
 </section>
 
@@ -3328,7 +3330,7 @@ function addCopy(wrap, pre) {
 /* Trang lý thuyết = 9 chương + tra cứu. Mỗi chương gom một domain thi; mỗi bài là một section data-view.
    ls: [id view, tên bài]. MODULES là danh sách phẳng các bài (giữ tên cũ cho code khác dùng). */
 const CHAPTERS = [
-  { id: "c0", n: "0", t: "Bắt đầu", d: "Hai kỳ thi, đề cương và cách học trang này.", ex: "CKA · CKAD", ls: [["overview", "Cách học & lộ trình"], ["roadmap", "Lộ trình mindmap"], ["exam", "Kỳ thi & mẹo làm bài"], ["ckadcur", "Đề cương CKA & CKAD"]] },
+  { id: "c0", n: "0", t: "Bắt đầu", d: "Hai kỳ thi, đề cương và cách học trang này.", ex: "CKA · CKAD", ls: [["overview", "Cách học & lộ trình"], ["roadmap", "Mindmap khái niệm"], ["exam", "Kỳ thi & mẹo làm bài"], ["ckadcur", "Đề cương CKA & CKAD"]] },
   { id: "c1", n: "1", t: "Kiến trúc & cơ chế", d: "Cluster gồm gì, một Pod ra đời thế nào, Linux bên dưới, controller và các kết nối có mã hóa.", ex: "CKA Architecture 25% · nền cho mọi domain", ls: [["arch", "Kiến trúc cluster"], ["flow", "Một Pod ra đời"], ["linux", "Bên trong Linux"], ["mech", "Cơ chế controller"], ["wire", "Giao tiếp & mã hóa"]] },
   { id: "c2", n: "2", t: "Workload & ứng dụng", d: "Đóng gói, chọn loại workload, cấu hình, giữ app sống và cập nhật phiên bản.", ex: "CKA Workloads 15% · CKAD Build 20%, Deployment 20%", ls: [["container", "Container là gì"], ["image", "Container image & API"], ["kinds", "Chọn loại workload"], ["multi", "Pod nhiều container"], ["jobs", "Job & CronJob"], ["config", "ConfigMap & Secret"], ["probes", "Probe & tự phục hồi"], ["workloads", "Triển khai & cập nhật"]] },
   { id: "c3", n: "3", t: "Scheduling & tài nguyên", d: "Pod chạy ở node nào (label, affinity, taint & toleration), xin bao nhiêu CPU/RAM, bị giới hạn ở đâu và scale ra sao.", ex: "CKA Workloads 15% · CKAD Environment 25%", ls: [["sched", "Scheduler, taint & affinity"], ["perf", "Requests, limits & QoS"], ["scale", "Scaling, quota & ước lượng node"]] },
@@ -10681,146 +10683,277 @@ function rfInit() {
 }
 lcOnce("reqflow", rfInit);
 
-/* ---------- 0.2 Lộ trình dạng mindmap ----------
-   6 giai đoạn ↔ 6 tuần. Mỗi bài có vài "chốt nhớ" ngắn để ôn bằng cách tự nhớ lại (active recall)
-   và lặp lại ngắt quãng: học xong hẹn ôn sau 1 ngày, mỗi lần "Nhớ hết" giãn ra theo RM_GAP, "Quên" quay về 1 ngày.
-   Tiến độ dùng chung "learned" với nút "Đã học" cuối mỗi bài; lịch ôn lưu ở store "rmRev". */
-const RM_STAGES = [
-  { id: "s1", wk: "Tuần 1", t: "Nền móng", goal: "Biết mình thi gì, cluster gồm gì và một Pod ra đời thế nào.",
-    ls: ["exam", "ckadcur", "arch", "flow", "linux", "mech", "wire"],
-    px: [["CKA · Cluster Architecture", "index.html#bank-arch"]] },
-  { id: "s2", wk: "Tuần 2", t: "Workload & ứng dụng", goal: "Đóng gói, chọn loại workload, cấu hình, giữ app sống và cập nhật.",
-    ls: ["container", "image", "kinds", "multi", "jobs", "config", "probes", "workloads"],
-    px: [["CKA · Workloads & Scheduling", "index.html#bank-work"], ["CKAD · Design and Build", "ckad.html#build"], ["CKAD · Deployment", "ckad.html#deploy"]] },
-  { id: "s3", wk: "Tuần 3", t: "Xếp chỗ, tài nguyên & lưu trữ", goal: "Pod chạy ở đâu, được bao nhiêu CPU/RAM, và dữ liệu nằm ở đâu.",
-    ls: ["sched", "perf", "scale", "volumes", "pv", "storage"],
-    px: [["CKA · Workloads & Scheduling", "index.html#bank-work"], ["CKA · Storage", "index.html#bank-stor"], ["CKAD · Environment & Security", "ckad.html#env"]] },
-  { id: "s4", wk: "Tuần 4", t: "Mạng", goal: "Từ gói tin giữa hai Pod tới request từ Internet.",
-    ls: ["reqflow", "podnet", "network", "dns", "ingress", "gateway", "netpol"],
-    px: [["CKA · Services & Networking", "index.html#bank-net"], ["CKAD · Services & Networking", "ckad.html#net"]] },
-  { id: "s5", wk: "Tuần 5", t: "Bảo mật & vận hành cluster", goal: "Ai được làm gì, dựng và nâng cấp cluster, sao lưu etcd, Helm và Kustomize.",
-    ls: ["security", "ops", "best", "cases"],
-    px: [["CKA · Cluster Architecture", "index.html#bank-arch"], ["CKAD · Environment & Security", "ckad.html#env"]] },
-  { id: "s6", wk: "Tuần 6", t: "Gỡ lỗi & về đích", goal: "Gỡ lỗi có phương pháp, gõ nhanh, rồi thi thử trong giờ thật.",
-    ls: ["tslogic", "trouble", "connerr", "obs", "yamlref", "commands", "fast", "concepts", "quiz"],
-    px: [["CKA · Troubleshooting", "index.html#bank-trouble"], ["CKAD · Observability", "ckad.html#obs"], ["Thi thử CKA: 17 câu, 120 phút", "index.html#bank-mock"], ["Thi thử CKAD: 2 giờ", "ckad.html#mock"]] }
+/* ---------- 0.2 Mindmap khái niệm Kubernetes ----------
+   Gốc ở giữa, 10 nhánh đánh số theo thứ tự học (theo chiều kim đồng hồ: bên phải từ trên xuống, rồi bên trái từ dưới lên).
+   Mỗi khái niệm: t tên, d định nghĩa, k lệnh/field đáng nhớ, l bài học kỹ. MMR: quan hệ giữa các khái niệm.
+   Ôn: chế độ ôn che tên khái niệm; ôn theo nhánh có lịch giãn dần (store "mmRev"). Trạng thái mở/gập ở store "mm". */
+const MMT = { id: "root", t: "Kubernetes", d: "Nền tảng chạy container trên nhiều máy: bạn khai báo trạng thái mong muốn bằng YAML, các controller liên tục kéo thực tế về đúng như vậy.", l: "overview", c: [
+  { id: "b1", t: "Kiến trúc cluster", wk: "Tuần 1", side: 1, d: "Các thành phần tạo nên một cluster và cách chúng phối hợp.", l: "arch", c: [
+    { id: "cp", t: "Control plane", d: "Bộ não của cluster: nhận lệnh, lưu trạng thái, ra quyết định. Với kubeadm, các thành phần chạy dưới dạng static Pod trên node control plane.", k: "k get pods -n kube-system\nls /etc/kubernetes/manifests", l: "arch", c: [
+      { id: "apiserver", t: "kube-apiserver", d: "Cửa duy nhất của cluster, nghe cổng 6443. Mọi lệnh kubectl và mọi thành phần đều đi qua nó: xác thực → phân quyền → admission → ghi etcd.", l: "flow" },
+      { id: "etcd", t: "etcd", d: "Kho key-value lưu toàn bộ trạng thái cluster. Chỉ apiserver đọc/ghi trực tiếp. Mất etcd là mất cluster, nên phải sao lưu.", k: "etcdctl snapshot save /opt/etcd.db", l: "ops" },
+      { id: "sched", t: "kube-scheduler", d: "Chọn node cho Pod chưa có nodeName: loại node không đạt (Filter), chấm điểm node còn lại (Score), rồi ghi nodeName. Không tự chạy Pod.", l: "sched" },
+      { id: "cmgr", t: "kube-controller-manager", d: "Chạy các controller (Deployment, ReplicaSet, Node, Job, EndpointSlice…). Mỗi controller liên tục kéo thực tế về đúng spec.", l: "mech" },
+      { id: "ccm", t: "cloud-controller-manager", d: "Nói chuyện với nhà cung cấp cloud: tạo load balancer cho Service LoadBalancer, quản lý route và máy ảo. Cluster tự dựng thường không có.", l: "arch" }] },
+    { id: "wnode", t: "Worker node", d: "Máy chạy Pod. Mỗi node có kubelet, container runtime và kube-proxy (hoặc phần thay thế bằng eBPF).", k: "k get nodes -o wide\nk describe node node01", l: "arch", c: [
+      { id: "kubelet", t: "kubelet", d: "Agent trên mỗi node: nhận Pod được gán cho node, gọi runtime tạo container, chạy probe, báo status về apiserver. Chạy bằng systemd, không phải Pod.", k: "systemctl status kubelet\njournalctl -u kubelet", l: "flow" },
+      { id: "cri", t: "Container runtime", d: "containerd hoặc CRI-O. Nhận lệnh của kubelet qua CRI, kéo image, gọi runc tạo container.", k: "crictl ps\ncrictl logs <id>", l: "linux" },
+      { id: "kproxy", t: "kube-proxy", d: "Biến Service thành rule iptables, IPVS hoặc nftables trên mọi node, để IP ảo của Service dẫn tới Pod thật.", l: "network" },
+      { id: "cni", t: "CNI plugin", d: "Cấp IP cho Pod và nối Pod vào mạng (Flannel, Calico, Cilium…). Chưa cài CNI thì node NotReady.", l: "podnet" }] },
+    { id: "mech", t: "Cơ chế chung", d: "Các ý tưởng dùng ở mọi object.", l: "mech", c: [
+      { id: "spec", t: "spec & status", d: "spec là điều bạn muốn, status là thực tế. Bạn chỉ viết spec; controller và kubelet cập nhật status.", k: "k get deploy web -o yaml", l: "mech" },
+      { id: "loop", t: "Vòng điều hòa", d: "Controller watch object, so spec với thực tế, sửa phần lệch, lặp mãi. Vì vậy xóa một Pod của Deployment thì Pod mới tự xuất hiện.", l: "mech" },
+      { id: "label", t: "Label & selector", d: "Label là cặp key=value gắn lên object; selector chọn object theo label. Service, Deployment, NetworkPolicy nối với Pod bằng cách này.", k: "k get pods --show-labels\nk get pods -l app=web", l: "mech" },
+      { id: "ns", t: "Namespace", d: "Chia cluster thành các vùng tên riêng; quota, RBAC, NetworkPolicy áp theo namespace. Node, PV, StorageClass không thuộc namespace nào.", k: "k config set-context --current --namespace=dev", l: "mech" },
+      { id: "owner", t: "ownerReferences", d: "Object con ghi ai là cha. Xóa cha thì garbage collector dọn con theo dây chuyền: Deployment → ReplicaSet → Pod.", l: "mech" },
+      { id: "static", t: "Static Pod", d: "Pod do kubelet đọc thẳng từ file trên node, không qua scheduler. Control plane của kubeadm chạy kiểu này.", k: "/etc/kubernetes/manifests", l: "arch" }] }] },
+  { id: "b2", t: "Pod & container", wk: "Tuần 2", side: 1, d: "Thứ thật sự chạy trên node: Pod bọc một hoặc vài container.", l: "container", c: [
+    { id: "pod", t: "Pod", d: "Đơn vị nhỏ nhất Kubernetes chạy: một hoặc vài container chung IP, chung localhost, có thể chung volume. Pod dùng một lần: chết thì được thay bằng Pod mới với IP mới.", k: "k run web --image=nginx\nk get pod web -o yaml", l: "container", c: [
+      { id: "pause", t: "Container pause", d: "Container nhỏ giữ network namespace của Pod; các container khác trong Pod nhập vào namespace đó.", l: "linux" },
+      { id: "phase", t: "Phase", d: "Pending → Running → Succeeded hoặc Failed; Unknown khi mất liên lạc với node. Cột STATUS của kubectl chi tiết hơn (CrashLoopBackOff, ImagePullBackOff…).", l: "trouble" },
+      { id: "restart", t: "restartPolicy", d: "Always (mặc định), OnFailure, Never. Pod của Job chỉ được OnFailure hoặc Never.", l: "jobs" }] },
+    { id: "ctr", t: "Container", d: "Một tiến trình bị cô lập bằng namespace (thấy được gì) và cgroup (dùng được bao nhiêu). Không phải máy ảo.", l: "container", c: [
+      { id: "image", t: "Image", d: "Các lớp chỉ đọc; container thêm một lớp ghi, mất khi container bị tạo lại. Tag có thể bị ghi đè, digest @sha256 thì không.", k: "imagePullPolicy · imagePullSecrets", l: "image" },
+      { id: "nscg", t: "namespace & cgroup", d: "namespace: pid, net, mnt, uts, ipc, user. cgroup giới hạn CPU, RAM. limits của Kubernetes chính là cgroup.", l: "linux" }] },
+    { id: "multi", t: "Nhiều container", d: "Các mẫu đặt nhiều container trong một Pod.", l: "multi", c: [
+      { id: "init", t: "initContainers", d: "Chạy lần lượt trước container chính, mỗi cái phải thành công. Dùng để chờ phụ thuộc hoặc chuẩn bị file.", l: "multi" },
+      { id: "sidecar", t: "Sidecar", d: "Container phụ chạy song song suốt đời Pod (gom log, proxy). Kiểu gốc: khai trong initContainers với restartPolicy: Always.", l: "multi" },
+      { id: "ephem", t: "Ephemeral container", d: "Gắn tạm vào Pod đang chạy để gỡ lỗi, khi image của app không có shell.", k: "k debug -it pod/web --image=busybox:1.36", l: "obs" }] },
+    { id: "probes", t: "Probe", d: "kubelet kiểm tra sức khỏe container bằng httpGet, tcpSocket, exec hoặc grpc.", l: "probes", c: [
+      { id: "startup", t: "startupProbe", d: "Cho app khởi động chậm thêm thời gian. Khi chưa đạt thì liveness và readiness chưa chạy.", l: "probes" },
+      { id: "live", t: "livenessProbe", d: "Hỏng liên tiếp quá failureThreshold lần → kubelet restart container.", l: "probes" },
+      { id: "ready", t: "readinessProbe", d: "Hỏng → Pod không Ready, bị rút khỏi EndpointSlice của Service. Không bị restart.", l: "probes" }] }] },
+  { id: "b3", t: "Workload", wk: "Tuần 2", side: 1, d: "Controller tạo và giữ Pod cho bạn. Gần như không ai tạo Pod trần trong thực tế.", l: "kinds", c: [
+    { id: "deploy", t: "Deployment", d: "Chạy app không trạng thái với số bản sao cố định. Đổi Pod template thì rolling update qua ReplicaSet mới, có thể rollback.", k: "k create deploy web --image=nginx --replicas=3\nk rollout undo deploy/web", l: "workloads", c: [
+      { id: "rs", t: "ReplicaSet", d: "Giữ đúng số Pod khớp selector. Deployment tạo và quản lý nó; hiếm khi tạo tay.", l: "kinds" },
+      { id: "strat", t: "Chiến lược cập nhật", d: "RollingUpdate (maxSurge thêm bao nhiêu, maxUnavailable bớt bao nhiêu) hoặc Recreate (xóa hết rồi tạo, có downtime).", l: "workloads" }] },
+    { id: "sts", t: "StatefulSet", d: "Pod có tên cố định (db-0, db-1), tạo và xóa lần lượt, mỗi Pod một PVC riêng qua volumeClaimTemplates. Cần một headless Service.", l: "kinds" },
+    { id: "ds", t: "DaemonSet", d: "Mỗi node khớp điều kiện chạy đúng một Pod: agent log, monitoring, CNI, kube-proxy.", l: "kinds" },
+    { id: "job", t: "Job", d: "Chạy Pod tới khi thành công đủ completions; parallelism, backoffLimit, activeDeadlineSeconds.", k: "k create job hello --image=busybox:1.36 -- echo hi", l: "jobs", c: [
+      { id: "cron", t: "CronJob", d: "Tạo Job theo lịch cron 5 trường; concurrencyPolicy, số Job giữ lại, timeZone.", k: "k create cronjob c --image=busybox:1.36 --schedule='*/5 * * * *' -- date", l: "jobs" }] },
+    { id: "hpa", t: "HorizontalPodAutoscaler", d: "Tự đổi số replicas theo CPU, RAM hoặc metric khác. Cần metrics-server và requests trên container.", k: "k autoscale deploy web --cpu=50% --min=2 --max=10", l: "scale" },
+    { id: "pdb", t: "PodDisruptionBudget", d: "Giới hạn số Pod được phép bị đuổi cùng lúc khi drain hay bảo trì.", l: "best" }] },
+  { id: "b4", t: "Cấu hình", wk: "Tuần 2", side: 1, d: "Tách cấu hình và bí mật khỏi image.", l: "config", c: [
+    { id: "cfgm", t: "ConfigMap", d: "Cấu hình dạng key-value hoặc nguyên file.", k: "k create cm app --from-literal=MODE=prod --from-file=app.conf", l: "config" },
+    { id: "secret", t: "Secret", d: "Như ConfigMap nhưng cho dữ liệu nhạy cảm. Chỉ mã hóa base64, không phải mã hóa thật: cần RBAC chặt và bật mã hóa etcd.", k: "k create secret generic db --from-literal=pass=s3cret", l: "config" },
+    { id: "envvol", t: "env hay volume", d: "env/envFrom: đọc một lần lúc container khởi động. Mount thành volume: file tự cập nhật sau ít phút (trừ subPath).", l: "config" },
+    { id: "downward", t: "Downward API", d: "Đưa thông tin của chính Pod (tên, namespace, IP, label, limits) vào env hoặc file.", l: "config" }] },
+  { id: "b5", t: "Scheduling & tài nguyên", wk: "Tuần 3", side: 1, d: "Pod được bao nhiêu tài nguyên và chạy ở node nào.", l: "sched", c: [
+    { id: "res", t: "requests & limits", d: "requests: lượng scheduler đặt chỗ. limits: trần. Vượt limit RAM → OOMKilled (exit 137); vượt limit CPU → bị bóp, không bị giết.", k: "k set resources deploy web --requests=cpu=100m,memory=128Mi --limits=memory=256Mi", l: "perf", c: [
+      { id: "qos", t: "QoS class", d: "Guaranteed (requests = limits cho mọi container), Burstable, BestEffort (không khai gì). Node thiếu RAM thì BestEffort bị đuổi trước.", l: "perf" }] },
+    { id: "nsel", t: "nodeSelector", d: "Pod chỉ lên node có đủ các label đã ghi.", k: "k label node node01 disk=ssd", l: "sched" },
+    { id: "aff", t: "Affinity", d: "nodeAffinity (required/preferred) theo label của node; podAffinity / podAntiAffinity theo Pod đang chạy: đặt gần nhau hoặc tách nhau.", l: "sched" },
+    { id: "taint", t: "Taint & toleration", d: "Taint trên node đẩy Pod ra (NoSchedule, PreferNoSchedule, NoExecute). Toleration trong Pod cho phép vào, nhưng không kéo Pod tới node đó.", k: "k taint node node01 gpu=true:NoSchedule\nk taint node node01 gpu=true:NoSchedule-", l: "sched" },
+    { id: "spread", t: "topologySpread", d: "topologySpreadConstraints rải Pod đều qua node hoặc zone theo maxSkew.", l: "sched" },
+    { id: "prio", t: "PriorityClass", d: "Pod ưu tiên cao có thể đẩy Pod ưu tiên thấp ra (preemption) khi thiếu chỗ.", l: "sched" },
+    { id: "quota", t: "ResourceQuota", d: "Trần tổng CPU, RAM, số object cho một namespace. Có quota CPU/RAM thì Pod phải khai requests/limits, không thì bị từ chối.", k: "k create quota q --hard=pods=10,requests.cpu=2", l: "scale" },
+    { id: "lr", t: "LimitRange", d: "Giá trị mặc định và min/max cho từng container trong namespace.", l: "scale" }] },
+  { id: "b6", t: "Lưu trữ", wk: "Tuần 3", side: -1, d: "Dữ liệu sống lâu hơn container và Pod.", l: "volumes", c: [
+    { id: "vol", t: "Volume", d: "Thư mục gắn vào container: khai ở spec.volumes, gắn bằng volumeMounts trong container.", l: "volumes", c: [
+      { id: "empty", t: "emptyDir", d: "Thư mục trống sống và chết cùng Pod; các container trong Pod dùng chung.", l: "volumes" },
+      { id: "hostp", t: "hostPath", d: "Gắn thư mục của node vào Pod. Rủi ro bảo mật và dính Pod vào một node.", l: "volumes" },
+      { id: "proj", t: "configMap · secret · projected", d: "Đưa ConfigMap, Secret, token ServiceAccount vào container thành file.", l: "volumes" }] },
+    { id: "pv", t: "PersistentVolume", d: "Ổ đĩa ở mức cluster (không thuộc namespace), do admin tạo tay hoặc StorageClass cấp tự động.", l: "pv", c: [
+      { id: "am", t: "accessModes", d: "RWO: một node ghi; ROX: nhiều node đọc; RWX: nhiều node ghi; RWOP: một Pod.", l: "pv" },
+      { id: "reclaim", t: "Reclaim policy", d: "Retain giữ ổ và dữ liệu khi PVC bị xóa; Delete xóa ổ theo.", l: "pv" }] },
+    { id: "pvc", t: "PersistentVolumeClaim", d: "Yêu cầu dung lượng của app trong namespace; bind một-một với một PV khớp. Pod mount PVC, không mount PV.", k: "k get pvc,pv", l: "pv" },
+    { id: "sc", t: "StorageClass", d: "Mẫu để cấp PV tự động qua CSI. volumeBindingMode WaitForFirstConsumer: chờ Pod được xếp chỗ rồi mới cấp ổ.", k: "k get sc", l: "storage" },
+    { id: "csi", t: "CSI driver", d: "Chuẩn plugin để Kubernetes nói chuyện với mọi hệ lưu trữ (EBS, Ceph, NFS…).", l: "storage" },
+    { id: "snap", t: "VolumeSnapshot", d: "Chụp nhanh một PVC qua CSI; khôi phục bằng PVC mới có dataSource trỏ tới snapshot.", l: "storage" }] },
+  { id: "b7", t: "Mạng", wk: "Tuần 4", side: -1, d: "Pod gọi nhau, Service, DNS và đường vào từ bên ngoài.", l: "reqflow", c: [
+    { id: "podip", t: "Mạng Pod", d: "Mỗi Pod một IP; Pod gọi nhau trực tiếp không NAT, kể cả khác node. CNI lo phần này.", l: "podnet" },
+    { id: "svc", t: "Service", d: "Tên và IP ảo ổn định đứng trước một nhóm Pod chọn bằng selector; kube-proxy chia tải tới các Pod.", k: "k expose deploy web --port=80 --target-port=8080", l: "network", c: [
+      { id: "cip", t: "ClusterIP", d: "Kiểu mặc định; chỉ gọi được từ trong cluster.", l: "network" },
+      { id: "np", t: "NodePort", d: "Thêm một cổng 30000–32767 trên mọi node, dẫn vào Service.", l: "network" },
+      { id: "lb", t: "LoadBalancer", d: "Thêm load balancer bên ngoài (cloud hoặc MetalLB) trỏ vào nodePort.", l: "network" },
+      { id: "headless", t: "Headless", d: "clusterIP: None: DNS trả thẳng IP từng Pod. StatefulSet dùng để có tên db-0.db.", l: "network" },
+      { id: "ports", t: "port · targetPort · nodePort", d: "nodePort: cổng trên node. port: cổng của ClusterIP. targetPort: cổng app nghe. containerPort chỉ là khai báo.", l: "reqflow" }] },
+    { id: "eps", t: "EndpointSlice", d: "Danh sách IP:port của các Pod Ready khớp selector của Service. Rỗng nghĩa là selector sai hoặc Pod chưa Ready.", k: "k get endpointslice -l kubernetes.io/service-name=web", l: "network" },
+    { id: "dns", t: "DNS (CoreDNS)", d: "Phân giải <svc>.<ns>.svc.cluster.local ra ClusterIP. Nhờ search domain trong resolv.conf, Pod gọi được tên ngắn.", k: "k exec web -- nslookup catalog", l: "dns" },
+    { id: "ing", t: "Ingress", d: "Luật HTTP(S) theo host và path dẫn tới Service. Phải có Ingress controller và IngressClass mới chạy.", k: "k create ingress web --rule='shop.local/*=web:80'", l: "ingress", c: [
+      { id: "ingc", t: "Ingress controller", d: "Pod (nginx, Traefik…) đọc Ingress, kết thúc TLS rồi gọi thẳng IP Pod lấy từ EndpointSlice.", l: "reqflow" }] },
+    { id: "gw", t: "Gateway API", d: "Thế hệ sau của Ingress, tách vai: GatewayClass (nhà cung cấp) → Gateway (cổng nghe) → HTTPRoute (luật của app).", l: "gateway" },
+    { id: "netpol", t: "NetworkPolicy", d: "Tường lửa cho Pod theo label, namespace, IP. Pod bị một policy chọn thì chỉ nhận/gửi traffic được cho phép. Cần CNI hỗ trợ.", l: "netpol" }] },
+  { id: "b8", t: "Bảo mật", wk: "Tuần 5", side: -1, d: "Ai được gọi API, được làm gì, và Pod chạy với quyền gì.", l: "security", c: [
+    { id: "authn", t: "Xác thực", d: "Ai đang gọi: chứng chỉ client trong kubeconfig, token ServiceAccount, OIDC. Kubernetes không có object User.", k: "k config view --minify", l: "security" },
+    { id: "sa", t: "ServiceAccount", d: "Danh tính để Pod gọi API; token được gắn tự động vào Pod.", k: "k create sa app", l: "security" },
+    { id: "rbac", t: "RBAC", d: "Phân quyền: Role liệt kê verb trên resource; Binding gán Role cho user, group hoặc ServiceAccount.", k: "k create role r --verb=get,list --resource=pods\nk auth can-i list pods --as=system:serviceaccount:dev:app", l: "security", c: [
+      { id: "role", t: "Role · ClusterRole", d: "Role trong một namespace; ClusterRole cho cả cluster hoặc cho tài nguyên không thuộc namespace.", l: "security" },
+      { id: "rb", t: "RoleBinding · ClusterRoleBinding", d: "Gán quyền cho chủ thể. RoleBinding trỏ được tới ClusterRole nhưng chỉ có hiệu lực trong namespace của nó.", l: "security" }] },
+    { id: "adm", t: "Admission", d: "Chặn hoặc sửa request sau khi đã qua phân quyền: ResourceQuota, LimitRange, Pod Security Admission, webhook.", l: "security", c: [
+      { id: "psa", t: "Pod Security Admission", d: "Gắn label lên namespace để áp mức privileged, baseline hoặc restricted (enforce, warn, audit).", l: "security" }] },
+    { id: "sctx", t: "securityContext", d: "Thiết lập bảo mật cho Pod/container: runAsNonRoot, runAsUser, capabilities drop ALL, readOnlyRootFilesystem, allowPrivilegeEscalation: false.", l: "security" }] },
+  { id: "b9", t: "Vận hành cluster", wk: "Tuần 5", side: -1, d: "Dựng, nâng cấp, sao lưu cluster và đóng gói ứng dụng.", l: "ops", c: [
+    { id: "kadm", t: "kubeadm", d: "Công cụ dựng cluster: init control plane, join node, cấp chứng chỉ, nâng cấp.", k: "kubeadm init\nkubeadm token create --print-join-command", l: "ops", c: [
+      { id: "upg", t: "Nâng cấp", d: "Từng minor một, control plane trước: kubeadm upgrade plan/apply, rồi drain → nâng kubelet → uncordon từng node.", l: "ops" },
+      { id: "cert", t: "Chứng chỉ", d: "Nằm ở /etc/kubernetes/pki, hạn 1 năm; kiểm tra và gia hạn bằng kubeadm certs.", k: "kubeadm certs check-expiration", l: "wire" }] },
+    { id: "etcdb", t: "Sao lưu etcd", d: "etcdctl snapshot save (kèm --cacert --cert --key). Khôi phục bằng etcdutl snapshot restore ra thư mục mới rồi trỏ manifest etcd sang.", l: "ops" },
+    { id: "drain", t: "cordon & drain", d: "cordon: node không nhận Pod mới. drain: cordon rồi đuổi Pod (tôn trọng PDB). Xong việc: uncordon.", k: "k drain node01 --ignore-daemonsets --delete-emptydir-data", l: "ops" },
+    { id: "helm", t: "Helm", d: "Trình quản lý gói: chart + values → release, có upgrade và rollback.", k: "helm upgrade --install web ./chart -f values.yaml", l: "best" },
+    { id: "kust", t: "Kustomize", d: "Ghép YAML không cần template: base + overlay + patch.", k: "k apply -k overlays/prod", l: "best" },
+    { id: "crd", t: "CRD & Operator", d: "CRD thêm loại object mới vào API; operator là controller quản lý loại đó (cert-manager, Prometheus…).", k: "k get crd\nk explain certificate.spec", l: "best" }] },
+  { id: "b10", t: "Quan sát & gỡ lỗi", wk: "Tuần 6", side: -1, d: "Nhìn vào đâu khi có gì đó không chạy.", l: "tslogic", c: [
+    { id: "desc", t: "describe", d: "Gom spec, status, điều kiện và events của một object: chỗ đầu tiên nên nhìn.", k: "k describe pod web", l: "tslogic" },
+    { id: "events", t: "Events", d: "Ghi lại những gì vừa xảy ra (FailedScheduling, BackOff, FailedMount…); mặc định giữ khoảng 1 giờ.", k: "k get events --sort-by=.lastTimestamp", l: "obs" },
+    { id: "logs", t: "Logs", d: "stdout/stderr của container; --previous cho lần chạy trước khi crash, -c chọn container.", k: "k logs web -c app --previous", l: "obs" },
+    { id: "metrics", t: "metrics-server & top", d: "Thu CPU/RAM từ kubelet; cần cho k top và HPA.", k: "k top pods --sort-by=memory", l: "obs" },
+    { id: "nodeside", t: "Phía node", d: "Khi kubectl không giúp được: journalctl -u kubelet, crictl ps / logs, systemctl status containerd.", l: "trouble" },
+    { id: "flow", t: "Quy trình gỡ lỗi", d: "Đọc STATUS → describe/events → logs → kiểm tầng tiếp theo. Tìm mắt xích đầu tiên bị hỏng.", l: "tslogic", c: [
+      { id: "pending", t: "Pending", d: "Scheduler không xếp được: thiếu tài nguyên, taint, affinity, PVC chưa bind.", l: "trouble" },
+      { id: "crash", t: "CrashLoopBackOff", d: "Container chạy rồi thoát liên tục. Xem logs --previous và exit code (137 = OOMKilled).", l: "trouble" },
+      { id: "imgerr", t: "ImagePullBackOff", d: "Sai tên hoặc tag image, registry riêng thiếu imagePullSecrets, node không ra được mạng.", l: "trouble" }] }] }
+] };
+/* quan hệ: [từ, tới, nhãn] */
+const MMR = [
+  ["apiserver", "etcd", "chỉ apiserver đọc/ghi"], ["sched", "pod", "ghi nodeName"], ["kubelet", "cri", "gọi qua CRI"], ["kubelet", "pod", "chạy và báo status"],
+  ["kubelet", "static", "đọc file manifest"], ["cmgr", "loop", "chạy các vòng điều hòa"], ["cri", "image", "kéo về"], ["cni", "podip", "cấp IP"],
+  ["deploy", "rs", "tạo và sở hữu"], ["rs", "pod", "giữ đủ số Pod"], ["owner", "rs", "xóa cha dọn con"], ["sts", "headless", "cần"], ["sts", "pvc", "volumeClaimTemplates"],
+  ["ds", "pod", "mỗi node một Pod"], ["cron", "job", "tạo theo lịch"], ["job", "pod", "chạy tới khi xong"], ["hpa", "deploy", "đổi replicas"], ["hpa", "metrics", "đọc số đo"],
+  ["pdb", "drain", "giới hạn số Pod bị đuổi"], ["cfgm", "pod", "env hoặc volume"], ["secret", "pod", "env hoặc volume"], ["proj", "cfgm", "đưa thành file"],
+  ["res", "sched", "requests để xếp chỗ"], ["res", "nscg", "limits = cgroup"], ["lr", "res", "điền mặc định"], ["quota", "adm", "thực thi ở admission"],
+  ["taint", "sched", "scheduler tôn trọng"], ["nsel", "label", "chọn node theo label"], ["svc", "label", "chọn Pod bằng selector"], ["svc", "eps", "sinh ra"],
+  ["ready", "eps", "hỏng thì bị rút"], ["kproxy", "svc", "biến thành rule"], ["dns", "svc", "tên → ClusterIP"], ["ing", "svc", "chuyển tới"], ["ingc", "eps", "lấy IP Pod"],
+  ["gw", "svc", "HTTPRoute → Service"], ["lb", "ccm", "cloud tạo LB"], ["netpol", "label", "chọn Pod bằng label"], ["netpol", "cni", "CNI thực thi"],
+  ["pvc", "pv", "bind một-một"], ["sc", "pv", "cấp tự động"], ["sc", "csi", "dùng provisioner"], ["vol", "pvc", "Pod mount PVC"], ["snap", "pvc", "chụp"],
+  ["rb", "role", "trỏ tới"], ["rb", "sa", "cấp quyền cho"], ["sa", "pod", "gắn vào Pod"], ["psa", "sctx", "kiểm tra"], ["authn", "apiserver", "bước đầu của request"],
+  ["etcdb", "etcd", "sao lưu"], ["upg", "drain", "từng node"], ["crd", "loop", "operator = controller"], ["events", "desc", "hiện ở cuối"], ["crash", "logs", "xem --previous"],
+  ["pending", "sched", "scheduler không xếp được"], ["imgerr", "image", "kéo image lỗi"]
 ];
-const RM_HOOK = {
-  exam: ["2 giờ, 15–20 task, đậu 66%", "Mỗi task một host: ssh vào, làm xong thì exit", "Có sẵn k, bash completion, docs kubernetes.io", "Chép/dán: Ctrl+Shift+C / Ctrl+Shift+V"],
-  ckadcur: ["CKA: Troubleshooting 30 · Architecture 25 · Networking 20 · Workloads 15 · Storage 10", "CKAD: Environment 25 · Build 20 · Deployment 20 · Networking 20 · Observability 15", "Phần nặng điểm nhất học kỹ nhất"],
-  arch: ["kube-apiserver là cửa duy nhất; chỉ nó nói chuyện với etcd", "etcd giữ toàn bộ trạng thái cluster", "scheduler chọn node; controller-manager giữ đúng số lượng", "kubelet + container runtime chạy Pod trên từng node", "Control plane là static Pod: /etc/kubernetes/manifests"],
-  flow: ["apply → apiserver: xác thực, admission, ghi etcd", "Deployment → ReplicaSet → Pod (do controller tạo)", "scheduler chỉ ghi nodeName", "kubelet → CRI → containerd → runc", "kubelet báo status ngược về apiserver"],
-  linux: ["namespace = thấy gì; cgroup = dùng bao nhiêu", "Pod = các container chung network namespace (pause giữ)", "kubectl không dùng được: crictl ps, crictl logs", "Node lỗi: journalctl -u kubelet"],
-  mech: ["Controller lặp: watch → so spec với status → sửa", "spec = muốn gì; status = đang thế nào", "ownerReferences: xóa cha thì con bị dọn", "Label + selector nối các object với nhau"],
-  wire: ["Mọi thành phần nói chuyện với apiserver qua TLS", "apiserver gọi kubelet ở 10250 (logs, exec)", "Chứng chỉ ở /etc/kubernetes/pki, hạn 1 năm", "kubeadm certs check-expiration / renew"],
-  container: ["Container = tiến trình bị cô lập, không phải máy ảo", "Image = lớp chỉ đọc; container thêm một lớp ghi", "Ghi vào container mất khi container bị tạo lại", "Chung Pod: chung IP và localhost, khác filesystem"],
-  image: ["Tag có thể bị ghi đè; digest @sha256 thì không", "Tag :latest hoặc bỏ trống → pull Always", "Registry riêng: imagePullSecrets", "Nâng cấp: kiểm apiVersion bị gỡ"],
-  kinds: ["Deployment: app không trạng thái, rolling update", "StatefulSet: tên ổn định, mỗi Pod một PVC", "DaemonSet: mỗi node một Pod (agent, log)", "Job / CronJob: chạy tới khi xong"],
-  multi: ["initContainers chạy lần lượt, xong hết app mới chạy", "Sidecar: initContainer có restartPolicy: Always", "Trao đổi file qua emptyDir chung", "Gọi nhau qua localhost"],
-  jobs: ["completions · parallelism · backoffLimit · activeDeadlineSeconds", "restartPolicy chỉ Never hoặc OnFailure", "CronJob: 5 trường phút giờ ngày tháng thứ", "concurrencyPolicy: Allow / Forbid / Replace"],
-  config: ["ConfigMap: cấu hình; Secret: base64, không phải mã hóa", "env chỉ đọc một lần lúc container khởi động", "Mount thành volume thì tự cập nhật (trừ subPath)", "envFrom nạp cả ConfigMap thành biến"],
-  probes: ["startupProbe chạy trước, chặn hai probe kia", "liveness hỏng → kubelet restart container", "readiness hỏng → Pod bị rút khỏi Service", "httpGet · tcpSocket · exec · grpc"],
-  workloads: ["k rollout status / history / undo", "maxSurge thêm bao nhiêu, maxUnavailable bớt bao nhiêu", "Recreate: xóa hết rồi tạo, có downtime", "Đổi Pod template → ReplicaSet mới"],
-  sched: ["nodeSelector: node phải có label", "nodeAffinity: required (bắt buộc) / preferred (nên)", "Taint đẩy Pod ra; toleration chỉ cho phép vào", "Ép vào node riêng: toleration + nodeSelector"],
-  perf: ["requests để xếp chỗ; limits là trần", "Vượt limit RAM → OOMKilled, exit 137", "Vượt limit CPU → bị bóp, không bị giết", "Bị đuổi theo QoS: BestEffort trước, Guaranteed sau cùng"],
-  scale: ["HPA cần metrics-server và requests", "ResourceQuota: trần cho cả namespace", "LimitRange: mặc định và min/max cho từng container", "k scale · k autoscale --cpu=50%"],
-  reqflow: ["nodePort → targetPort; port chỉ dành cho ClusterIP", "Ingress controller gọi thẳng IP Pod", "conntrack đảo ngược NAT ở chiều về", "404 · 503 · 502 là ba tầng khác nhau"],
-  podnet: ["Mỗi Pod một IP, gọi thẳng không NAT", "CNI cấp IP và nối Pod vào mạng", "Khác node: VXLAN (bọc gói) hoặc định tuyến", "Chưa có CNI → node NotReady"],
-  network: ["Service = IP ảo + rule kube-proxy trên mọi node", "selector → EndpointSlice → IP Pod", "ClusterIP ⊂ NodePort ⊂ LoadBalancer", "Không có endpoint: kiểm selector và readiness"],
-  dns: ["<svc>.<ns>.svc.cluster.local", "ndots:5: tên ngắn được ghép search domain trước", "CoreDNS cấu hình ở ConfigMap coredns", "Sai tên → NXDOMAIN"],
-  ingress: ["host + path → Service:port", "Cần Ingress controller và IngressClass", "pathType: Prefix hay Exact", "Secret TLS cùng namespace với Ingress"],
-  gateway: ["GatewayClass → Gateway → HTTPRoute", "Hạ tầng giữ Gateway, app giữ Route", "parentRefs gắn Route vào Gateway", "Route khác namespace cần allowedRoutes"],
-  netpol: ["Pod bị chọn chỉ nhận traffic được cho phép", "Không có policy nào = mở hết", "from/to: podSelector · namespaceSelector · ipBlock", "Chặn egress thì nhớ mở DNS 53"],
-  volumes: ["emptyDir sống và chết cùng Pod", "hostPath gắn thư mục của node (hạn chế dùng)", "configMap · secret · projected để đưa file vào", "volumes ở spec; volumeMounts ở container"],
-  pv: ["PVC xin, PV cung cấp, bind một-một", "accessModes: RWO · ROX · RWX · RWOP", "Retain giữ dữ liệu; Delete xóa theo PVC", "PVC Pending: không PV khớp hoặc sai StorageClass"],
-  storage: ["StorageClass cấp PV tự động qua CSI", "WaitForFirstConsumer: có Pod mới cấp", "allowVolumeExpansion để nới dung lượng", "Lớp mặc định: annotation is-default-class"],
-  security: ["Request đi qua: xác thực → RBAC → admission", "Role/RoleBinding theo namespace; Cluster* cho cả cluster", "k auth can-i <verb> <resource> --as=…", "runAsNonRoot · drop ALL · readOnlyRootFilesystem"],
-  ops: ["Nâng cấp từng minor, control plane trước", "upgrade plan → apply → drain → kubelet → uncordon", "etcdctl snapshot save · etcdutl snapshot restore", "HA: 3 control plane + LB trước apiserver"],
-  best: ["helm install / upgrade / rollback / uninstall", "kustomize: base + overlay, k apply -k", "Luôn có requests, probe, PDB; tránh :latest", "Đè values bằng -f hoặc --set"],
-  cases: ["Flash sale không downtime", "Cluster chung cho nhiều team", "PostgreSQL bằng StatefulSet", "Batch ML trên node GPU", "Nâng cấp cluster mỗi quý", "ingress-nginx → Gateway API"],
-  tslogic: ["Tìm mắt xích đầu tiên hỏng", "Đọc: STATUS → events → logs → describe", "Phạm vi: một Pod, một node hay cả cluster", "Đổi một thứ, kiểm lại, rồi mới đổi tiếp"],
-  trouble: ["Pending → scheduler: tài nguyên, taint, affinity", "ContainerCreating → volume, secret, mạng", "ImagePullBackOff → tên image, registry", "CrashLoopBackOff → k logs --previous"],
-  connerr: ["refused: tới nơi nhưng không ai nghe", "timeout: bị chặn hoặc bị drop", "x509: sai CA, hết hạn hoặc sai tên", "Đọc lỗi trước khi đoán"],
-  obs: ["k logs -f · --previous · -c <container>", "k top node/pod cần metrics-server", "k get events --sort-by=.lastTimestamp", "Log của node: journalctl -u kubelet"],
-  yamlref: ["Bốn khối: apiVersion · kind · metadata · spec", "Sinh khung: k create … --dry-run=client -o yaml", "Quên field: k explain pod.spec.containers", "Phần tử danh sách bắt đầu bằng dấu -"],
-  commands: ["k run · create · expose · set · scale · label", "-o wide · -o yaml · -o jsonpath · --show-labels", "-A mọi namespace; -l lọc theo label"],
-  fast: ["export do='--dry-run=client -o yaml'", "Sửa field Pod khóa: k replace --force -f", "Pod tạm: k run t --image=busybox:1.36 --rm -it --restart=Never", "Imperative trước, sửa YAML sau"],
-  concepts: ["Quên khái niệm nào thì tra ở đây", "Mỗi khái niệm trỏ về bài dạy chính"],
-  quiz: ["Tự kiểm tra sau mỗi chương", "Câu sai → quay lại đúng bài"]
-};
-const RM_GAP = [1, 3, 7, 14, 30]; // ngày tới lần ôn sau, theo số lần liên tiếp nhớ hết (0 = vừa học xong)
-const RM_DAY = 864e5;
+const MM_GAP = [1, 3, 7, 14, 30], MM_DAY = 864e5;
+const MM_F = ["700 18px", "700 14.5px", "500 13.5px", "400 12.5px"], MM_H = [48, 34, 28, 24], MM_PAD = [18, 13, 10, 8], MM_VG = [0, 14, 7, 4], MM_HG = [56, 40, 34, 0];
 
-function rmInit() {
-  const box = $("#rmMap");
-  let rev = store.get("rmRev", {}), shown = {};
-  const mod = id => MODULES.find(m => m.id === id);
-  const focus = () => { const nx = RM_STAGES.flatMap(s => s.ls).find(id => !learned[id]), cur = RM_STAGES.find(s => s.ls.includes(nx)) || RM_STAGES[RM_STAGES.length - 1]; return Object.fromEntries(RM_STAGES.filter(s => s !== cur).map(s => [s.id, 1])); };
-  const st = store.get("rm", null) || { open: {}, shut: focus(), recall: false, todo: false };
-  const save = () => store.set("rm", st);
-  const gap = r => RM_GAP[Math.min(r.n, RM_GAP.length - 1)] * RM_DAY;
-  const due = id => { const r = rev[id]; return !!(learned[id] && r && Date.now() - r.t >= gap(r)); };
-  const all = RM_STAGES.flatMap(s => s.ls);
-  const fmt = t => { const d = Math.round((t - Date.now()) / RM_DAY); return d <= 0 ? "hôm nay" : d === 1 ? "ngày mai" : "sau " + d + " ngày"; };
-  const render = () => {
-    box.classList.toggle("recall", !!st.recall);
-    let ch = 0; all.forEach(id => { if (learned[id] && !rev[id]) { rev[id] = { n: 0, t: Date.now() }; ch = 1; } if (!learned[id] && rev[id]) { delete rev[id]; ch = 1; } }); if (ch) store.set("rmRev", rev);
-    const done = all.filter(id => learned[id]).length, dueN = all.filter(due).length;
-    const next = all.find(id => !learned[id]);
-    $("#rmBar").innerHTML =
-      '<div class="rm-stat"><b>' + done + "/" + all.length + '</b><span>bài đã học</span><i style="--p:' + Math.round(done / all.length * 100) + '%"></i></div>' +
-      '<div class="rm-stat"><b>' + dueN + '</b><span>bài đến hạn ôn</span></div>' +
-      (next ? '<button class="btn primary" type="button" data-rmgo="' + next + '">Học tiếp: ' + esc(mod(next).n + " " + mod(next).t) + " →</button>" : '<span class="rm-fin">Đã học hết. Giữ lịch ôn và thi thử.</span>') +
-      (dueN ? '<button class="btn" type="button" data-rma="due">Ôn ' + dueN + " bài đến hạn</button>" : "") +
-      '<span class="rm-sp"></span>' +
-      '<label class="check"><input type="checkbox" data-rmt="recall"' + (st.recall ? " checked" : "") + '> Chế độ ôn (che chốt nhớ)</label>' +
-      '<label class="check"><input type="checkbox" data-rmt="todo"' + (st.todo ? " checked" : "") + "> Ẩn bài đã học</label>" +
-      '<button class="btn" type="button" data-rma="all">Toàn cảnh</button><button class="btn" type="button" data-rma="open">Mở hết chốt nhớ</button><button class="btn" type="button" data-rma="close" title="Chỉ mở giai đoạn đang học">Thu gọn</button>';
-    const lesson = id => {
-      const m = mod(id), h = RM_HOOK[id] || [], open = !!st.open[id], ok = !!learned[id], d = due(id), r = rev[id];
-      if (st.todo && ok && !d) return "";
-      const revealed = h.filter((_, k) => shown[id + ":" + k]).length;
-      const kids = open ? '<ul class="mm-kids">' + h.map((x, k) => {
-        const hid = st.recall && !shown[id + ":" + k];
-        return '<li><button type="button" class="mm-node mm-hook' + (hid ? " hid" : "") + '" data-rmh="' + id + ":" + k + '"' + (hid ? ' aria-label="Bấm để xem chốt nhớ"' : "") + ">" + (hid ? "? bấm để nhớ lại" : esc(x)) + "</button></li>";
-      }).join("") + (st.recall && ok && revealed === h.length && h.length ? '<li><div class="mm-node mm-grade"><span>Bạn nhớ được bao nhiêu?</span><button class="btn" type="button" data-rmg="' + id + ':1">Nhớ hết</button><button class="btn" type="button" data-rmg="' + id + ':0">Quên vài ý</button></div></li>' : "") + "</ul>" : "";
-      const badge = d ? '<span class="mm-due">đến hạn ôn</span>' : ok && r ? '<span class="mm-next" title="Nhớ hết ' + r.n + ' lần liên tiếp">ôn ' + fmt(r.t + gap(r)) + "</span>" : "";
-      return '<li class="' + (open ? "open" : "") + '"><div class="mm-row"><div class="mm-node mm-ls' + (ok ? " ok" : "") + (d ? " due" : "") + '">' +
-        '<button type="button" class="mm-tick" data-rml="' + id + '" aria-pressed="' + ok + '" title="' + (ok ? "Bỏ đánh dấu đã học" : "Đánh dấu đã học") + '">' + (ok ? "✓" : "") + "</button>" +
-        '<a href="#' + id + '" data-rmgo="' + id + '"><span class="n">' + m.n + "</span>" + esc(m.t) + "</a>" + badge +
-        (h.length ? '<button type="button" class="mm-tg" data-rmo="' + id + '" aria-expanded="' + open + '" title="' + (open ? "Ẩn" : "Hiện") + ' chốt nhớ">' + (open ? "−" : "+" + h.length) + "</button>" : "") +
-        "</div>" + kids + "</div></li>";
+function mmInit() {
+  const box = $("#mmBox"), map = $("#mmMap"), vp = $("#mmVp"), A = {}, P = {};
+  const walk = (n, p, d, b) => { A[n.id] = n; P[n.id] = p; n.depth = d; n.br = b; (n.c || []).forEach(k => walk(k, n, d + 1, d === 0 ? k : b)); };
+  walk(MMT, null, 0, null);
+  const BR = MMT.c, bnum = b => BR.indexOf(b) + 1;
+  const narrow = () => map.clientWidth < 600;
+  const st = store.get("mm", null) || { open: Object.fromEntries([["root", 1]].concat(narrow() ? [] : BR.map(b => [b.id, 1]))), rec: false, all: false };
+  let rev = store.get("mmRev", {}), shown = {}, sel = null, revB = null, T = { x: 0, y: 0, k: 1 };
+  const save = () => store.set("mm", st);
+  const ctx = document.createElement("canvas").getContext("2d"), fam = getComputedStyle(document.body).fontFamily;
+  const tw = (s, d) => { ctx.font = MM_F[d] + " " + fam; return ctx.measureText(s).width; };
+  const isOpen = n => !!st.open[n.id] && !!(n.c && n.c.length);
+  const vis = n => { for (let p = P[n.id]; p; p = P[p.id]) if (!st.open[p.id]) return false; return true; };
+  const hidden = n => n.depth >= 2 && (st.rec || (revB && n.br.id === revB)) && !shown[n.id];
+  const lbl = n => n.depth === 1 ? bnum(n) + "  " + n.t : n.t;
+  const gap = r => MM_GAP[Math.min(r.n, MM_GAP.length - 1)] * MM_DAY;
+  const due = b => { const r = rev[b.id]; return !!(r && Date.now() - r.t >= gap(r)); };
+  const setT = () => vp.setAttribute("transform", "translate(" + T.x + "," + T.y + ") scale(" + T.k + ")");
+  const layout = () => {
+    const size = n => { n.w = Math.ceil(tw(lbl(n), n.depth)) + MM_PAD[n.depth] * 2; n.h = MM_H[n.depth]; const ks = isOpen(n) ? n.c : []; ks.forEach(size); n.H = Math.max(n.h + MM_VG[n.depth], ks.reduce((a, k) => a + k.H, 0)); };
+    const place = (n, x, top, dir) => {
+      n.dir = dir; n.y = top + n.H / 2; n.x = dir > 0 ? x : x - n.w;
+      if (!isOpen(n)) return; let t = top + (n.H - n.c.reduce((a, k) => a + k.H, 0)) / 2;
+      n.c.forEach(k => { place(k, dir > 0 ? n.x + n.w + MM_HG[n.depth] : n.x - MM_HG[n.depth], t, dir); t += k.H; });
     };
-    $("#rmTree").innerHTML = '<div class="mm-row mm-rootrow"><div class="mm-node mm-root"><b>Master Kubernetes</b><span>CKA · CKAD · v1.37</span><i style="--p:' + Math.round(done / all.length * 100) + '%"></i><small>' + done + "/" + all.length + " bài</small></div><ul class=\"mm-kids\">" +
-      RM_STAGES.map((s, si) => {
-        const n = s.ls.filter(id => learned[id]).length, shut = !!st.shut[s.id];
-        const body = s.ls.map(lesson).join("") + '<li><div class="mm-node mm-px"><span>Luyện</span>' + s.px.map(([t, u]) => '<a href="' + u + '">' + esc(t) + " ↗</a>").join("") + "</div></li>";
-        return '<li class="mm-st" style="--c:var(--rm' + (si + 1) + ')"><div class="mm-row"><div class="mm-node mm-stage' + (n === s.ls.length ? " full" : "") + '">' +
-          '<button type="button" class="mm-tg" data-rms="' + s.id + '" aria-expanded="' + !shut + '">' + (shut ? "+" : "−") + "</button>" +
-          '<span class="mm-wk">' + (si + 1) + " · " + s.wk + "</span><b>" + esc(s.t) + "</b><small>" + esc(s.goal) + '</small><span class="mm-pg"><i style="--p:' + Math.round(n / s.ls.length * 100) + '%"></i>' + n + "/" + s.ls.length + "</span></div>" +
-          (shut ? "" : '<ul class="mm-kids">' + body + "</ul>") + "</div></li>";
-      }).join("") + "</ul></div>";
+    size(MMT); MMT.x = -MMT.w / 2; MMT.y = 0; MMT.dir = 0;
+    if (!isOpen(MMT)) return;
+    const one = narrow(); /* màn hẹp: mọi nhánh sang phải, xếp 1 → 10 từ trên xuống */
+    [1, -1].forEach(dir => { const ks = one ? (dir > 0 ? BR : []) : BR.filter(b => b.side === dir), ord = dir > 0 ? ks : ks.slice().reverse(), tot = ord.reduce((a, k) => a + k.H, 0); let t = -tot / 2; ord.forEach(k => { place(k, dir > 0 ? MMT.x + MMT.w + MM_HG[0] : MMT.x - MM_HG[0], t, dir); t += k.H; }); });
   };
-  box.addEventListener("click", e => {
-    const t = e.target.closest("[data-rmgo],[data-rml],[data-rmo],[data-rms],[data-rmh],[data-rmg],[data-rma]"); if (!t) return;
-    const d = t.dataset;
-    if (d.rmgo) { e.preventDefault(); show(d.rmgo); return; }
-    if (d.rml) { if (learned[d.rml]) delete learned[d.rml]; else learned[d.rml] = 1; store.set("learned", learned); railProg(); }
-    else if (d.rmo) { if (st.open[d.rmo]) delete st.open[d.rmo]; else st.open[d.rmo] = 1; save(); }
-    else if (d.rms) { if (st.shut[d.rms]) delete st.shut[d.rms]; else st.shut[d.rms] = 1; save(); }
-    else if (d.rmh) { if (!st.recall) return; shown[d.rmh] = !shown[d.rmh]; }
-    else if (d.rmg) { const [id, g] = d.rmg.split(":"), r = rev[id] || { n: 0 }; rev[id] = { n: g === "1" ? r.n + 1 : 0, t: Date.now() }; store.set("rmRev", rev); (RM_HOOK[id] || []).forEach((_, k) => delete shown[id + ":" + k]); delete st.open[id]; save(); }
-    else if (d.rma === "open") { all.forEach(id => st.open[id] = 1); st.shut = {}; save(); }
-    else if (d.rma === "close") { st.open = {}; st.shut = focus(); save(); }
-    else if (d.rma === "all") { st.open = {}; st.shut = {}; save(); }
-    else if (d.rma === "due") { st.recall = true; st.open = {}; st.shut = {}; all.filter(due).forEach(id => st.open[id] = 1); save(); render(); const f = $("#rmTree .mm-ls.due"); if (f) f.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); return; }
-    render();
+  const visible = () => Object.values(A).filter(vis);
+  const anchor = id => { let n = A[id]; while (n && !vis(n)) n = P[n.id]; return n; };
+  const color = n => n.depth === 0 ? "var(--ink)" : "var(--mm" + bnum(n.depth === 1 ? n : n.br) + ")";
+  const draw = () => {
+    layout(); const V = visible(), rels = sel ? MMR.filter(r => r[0] === sel || r[1] === sel) : [], relIds = new Set(rels.flatMap(r => [r[0], r[1]]));
+    const S = sel && A[sel], keepLit = S && rels.length ? new Set([sel, ...(S.c || []).map(k => k.id), P[sel] && P[sel].id, ...rels.map(r => anchor(r[0] === sel ? r[1] : r[0]).id)]) : null;
+    let L = "", N = "", R = "";
+    V.forEach(n => { const p = P[n.id]; if (!p) return; const x1 = n.dir > 0 ? p.x + p.w : p.x, x2 = n.dir > 0 ? n.x : n.x + n.w, mx = (x1 + x2) / 2;
+      L += '<path class="mm-l" style="--bc:' + color(n) + ";stroke-width:" + [0, 3.2, 2.2, 1.5][n.depth] + '" d="M' + x1 + " " + p.y + "C" + mx + " " + p.y + " " + mx + " " + n.y + " " + x2 + " " + n.y + '"/>'; });
+    (st.all && !sel ? MMR : rels).forEach(r => { const a = anchor(r[0]), b = anchor(r[1]); if (!a || !b || a === b) return;
+      const ax = a.x + a.w / 2, ay = a.y, bx = b.x + b.w / 2, by = b.y, mx = (ax + bx) / 2, my = (ay + by) / 2, dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, off = Math.min(80, len * 0.18), cx = mx - dy / len * off, cy = my + dx / len * off;
+      R += '<path class="mm-r' + (sel ? " on" : "") + '" d="M' + ax + " " + ay + "Q" + cx + " " + cy + " " + bx + " " + by + '"/>';
+      if (sel && len > 130 && (a.br || a) !== (b.br || b)) R += '<text class="mm-rt" x="' + (mx + cx) / 2 + '" y="' + ((my + cy) / 2 + 4) + '" text-anchor="middle">' + esc(r[2]) + "</text>"; });
+    V.forEach(n => { const hid = hidden(n), d = n.depth, kids = n.c ? n.c.length : 0, open = isOpen(n);
+      const cls = "mm-n d" + d + (n.id === sel ? " sel" : "") + (keepLit && d >= 2 && !keepLit.has(n.id) ? " dim" : "") + (relIds.has(n.id) && n.id !== sel ? " rel" : "") + (hid ? " hid" : "") + (d === 1 && due(n) ? " due" : "");
+      N += '<g class="' + cls + '" data-id="' + n.id + '" style="--bc:' + color(n) + '" transform="translate(' + n.x + "," + (n.y - n.h / 2) + ')" role="button" tabindex="0" aria-label="' + esc(hid ? "Khái niệm bị che, bấm để lật" : n.t) + '">' +
+        '<rect width="' + n.w + '" height="' + n.h + '" rx="' + (d === 0 ? 14 : d === 1 ? 10 : 7) + '"/><text x="' + n.w / 2 + '" y="' + (n.h / 2 + (d === 0 ? 6 : 4.5)) + '" text-anchor="middle">' + esc(hid ? "?" : lbl(n)) + "</text>" +
+        (kids && d > 0 ? '<g class="mm-tg" data-tg="' + n.id + '" transform="translate(' + (n.dir > 0 ? n.w + 10 : -10) + "," + n.h / 2 + ')"><circle r="9"/><text y="3.8" text-anchor="middle">' + (open ? "−" : kids) + "</text></g>" : "") + "</g>"; });
+    vp.innerHTML = '<g class="mm-ls">' + L + "</g>" + R + N; setT(); bar(); panel();
+  };
+  const bbox = ns => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ns.forEach(n => { x0 = Math.min(x0, n.x - 20); x1 = Math.max(x1, n.x + n.w + 20); y0 = Math.min(y0, n.y - n.h / 2); y1 = Math.max(y1, n.y + n.h / 2); }); return { x0, y0, x1, y1 }; };
+  let anim = 0;
+  const go = (t, smooth) => {
+    const s = { ...T }, t0 = performance.now(), D = smooth && !RM ? 380 : 0, id = ++anim;
+    const step = now => { if (id !== anim) return; const p = D ? Math.min(1, (now - t0) / D) : 1, e = 1 - Math.pow(1 - p, 3); T = { x: s.x + (t.x - s.x) * e, y: s.y + (t.y - s.y) * e, k: s.k + (t.k - s.k) * e }; setT(); if (p < 1) requestAnimationFrame(step); };
+    if (D) requestAnimationFrame(step); else { T = t; setT(); }
+  };
+  const fit = (ns, smooth, maxK) => { const b = bbox(ns), W = map.clientWidth, H = map.clientHeight; if (!W || !H) return; const k = Math.max(0.2, Math.min(maxK || 1.15, Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0)) * 0.94)); go({ k, x: W / 2 - (b.x0 + b.x1) / 2 * k, y: H / 2 - (b.y0 + b.y1) / 2 * k }, smooth); };
+  const sub = n => { const out = [n]; if (isOpen(n)) n.c.forEach(k => out.push(...sub(k))); return out; };
+  const keep = (n, f) => { const sx = n.x * T.k + T.x, sy = n.y * T.k + T.y; f(); layout(); T = { k: T.k, x: sx - n.x * T.k, y: sy - n.y * T.k }; draw(); };
+  const select = (id, zoom) => {
+    const n = A[id], openUp = x => { for (let p = P[x]; p; p = P[p.id]) st.open[p.id] = 1; };
+    openUp(id); MMR.forEach(r => { if (r[0] === id) openUp(r[1]); if (r[1] === id) openUp(r[0]); });
+    sel = id; if (hidden(n)) shown[id] = 1; save(); draw();
+    if (zoom) { if (n.depth <= 1) fit(sub(n), true, 1.1); else { const W = map.clientWidth, H = map.clientHeight, k = Math.max(T.k, W < 600 ? 0.85 : 1); go({ k, x: W / 2 - (n.x + n.w / 2) * k, y: H / 2 - n.y * k }, true); } }
+  };
+  const bar = () => {
+    const dueB = BR.filter(due);
+    $("#mmDue").innerHTML = dueB.length ? '<span class="small">Đến hạn ôn:</span>' + dueB.map(b => '<button type="button" class="mm-chip" style="--bc:' + color(b) + '" data-mmrev="' + b.id + '">' + bnum(b) + " " + esc(b.t) + "</button>").join("")
+      : '<span class="small muted">' + (Object.keys(rev).length ? "Chưa nhánh nào đến hạn ôn." : "Chưa ôn nhánh nào: bấm một nhánh rồi chọn \"Ôn nhánh này\".") + "</span>";
+    $("#mmRec").checked = !!st.rec; $("#mmAll").checked = !!st.all;
+  };
+  const panel = () => {
+    const el = $("#mmPanel");
+    if (!sel) { el.innerHTML = '<p class="muted" style="margin:0">Bấm một khái niệm để xem định nghĩa, lệnh đáng nhớ, các khái niệm liên quan (đường nét đứt trên bản đồ) và bài học kỹ. Bấm một nhánh để phóng to nhánh đó; bấm nền trống để bỏ chọn.</p>'; return; }
+    const n = A[sel], b = n.depth === 0 ? null : n.depth === 1 ? n : n.br;
+    const rels = MMR.filter(r => r[0] === sel || r[1] === sel), m = MODULES.find(x => x.id === n.l);
+    let h = (b ? '<span class="mm-chip" style="--bc:' + color(b) + '">Nhánh ' + bnum(b) + " · " + esc(b.t) + " · " + b.wk + "</span>" : "") + "<h3>" + esc(n.t) + "</h3><p>" + esc(n.d) + "</p>" + (n.k ? lcCode(n.k) : "");
+    if (rels.length) h += '<div class="mm-sec"><span class="small muted">Liên quan</span>' + rels.map(r => { const o = r[0] === sel ? r[1] : r[0]; return '<button type="button" class="mm-chip" style="--bc:' + color(A[o]) + '" data-mmsel="' + o + '">' + (r[0] === sel ? "→ " : "← ") + esc(hidden(A[o]) ? "?" : A[o].t) + " <i>" + esc(r[2]) + "</i></button>"; }).join("") + "</div>";
+    if (n.c && n.depth > 0) h += '<div class="mm-sec"><span class="small muted">Gồm</span>' + n.c.map(k => '<button type="button" class="mm-chip" style="--bc:' + color(k) + '" data-mmsel="' + k.id + '">' + esc(hidden(k) ? "?" : k.t) + "</button>").join("") + "</div>";
+    h += '<div class="mm-sec">' + (m ? '<button class="btn" type="button" data-go="' + m.id + '">Học kỹ: ' + esc(m.n + " " + m.t) + " →</button>" : "");
+    if (n.depth === 1) {
+      const r = rev[n.id], left = Object.values(A).filter(x => x.depth >= 2 && x.br === n && !shown[x.id]).length;
+      if (revB === n.id) h += left ? '<span class="small">Còn ' + left + " khái niệm bị che: tự gọi tên rồi bấm để lật.</span>" : '<span class="small">Đã lật hết. Bạn nhớ được bao nhiêu?</span><button class="btn primary" type="button" data-mmg="1">Nhớ hết</button><button class="btn" type="button" data-mmg="0">Quên vài ý</button>';
+      else h += '<button class="btn primary" type="button" data-mmrev="' + n.id + '">Ôn nhánh này</button><span class="small muted">' + (r ? "Ôn lần trước " + new Date(r.t).toLocaleDateString("vi-VN") + "; lần sau " + new Date(r.t + gap(r)).toLocaleDateString("vi-VN") : "Chưa ôn lần nào") + "</span>";
+    }
+    el.innerHTML = h + "</div>"; lcEnhance(el);
+  };
+  /* kéo để di chuyển, chụm hai ngón hoặc Ctrl + cuộn để phóng to */
+  let drag = null, moved = false; const pts = new Map();
+  map.addEventListener("pointerdown", e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; const v = [...pts.values()]; drag = { x: e.clientX, y: e.clientY, tx: T.x, ty: T.y, k: T.k, d: v.length === 2 ? Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) : 0 }; });
+  map.addEventListener("pointermove", e => {
+    if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2 && drag.d) { const v = [...pts.values()], d = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y), r = map.getBoundingClientRect(), cx = (v[0].x + v[1].x) / 2 - r.left, cy = (v[0].y + v[1].y) / 2 - r.top, k = Math.max(0.2, Math.min(2.5, drag.k * d / drag.d)); T = { k, x: cx - (cx - drag.tx) * k / drag.k, y: cy - (cy - drag.ty) * k / drag.k }; moved = true; }
+    else { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.abs(dx) + Math.abs(dy) > 5) { moved = true; anim++; try { map.setPointerCapture(e.pointerId); } catch (_) {} map.classList.add("pan"); } if (moved) T = { k: T.k, x: drag.tx + dx, y: drag.ty + dy }; }
+    setT();
   });
-  box.addEventListener("change", e => { const k = e.target.dataset.rmt; if (!k) return; st[k] = e.target.checked; if (k === "recall") shown = {}; save(); render(); });
-  render();
-  LC_REPLAY.roadmap = () => { rev = store.get("rmRev", {}); render(); };
+  const up = e => { pts.delete(e.pointerId); if (!pts.size) { drag = null; map.classList.remove("pan"); } else { const v = [...pts.values()][0]; drag = { x: v.x, y: v.y, tx: T.x, ty: T.y, k: T.k, d: 0 }; } };
+  map.addEventListener("pointerup", up); map.addEventListener("pointercancel", up);
+  map.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); anim++; const r = map.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top, k = Math.max(0.2, Math.min(2.5, T.k * Math.exp(-e.deltaY * 0.0022))); T = { k, x: cx - (cx - T.x) * k / T.k, y: cy - (cy - T.y) * k / T.k }; setT(); }, { passive: false });
+  const zoomBy = f => { const W = map.clientWidth / 2, H = map.clientHeight / 2, k = Math.max(0.2, Math.min(2.5, T.k * f)); go({ k, x: W - (W - T.x) * k / T.k, y: H - (H - T.y) * k / T.k }, true); };
+  map.addEventListener("click", e => {
+    if (moved) return;
+    const tg = e.target.closest("[data-tg]"); if (tg) { const n = A[tg.dataset.tg]; keep(n, () => { if (st.open[n.id]) delete st.open[n.id]; else st.open[n.id] = 1; save(); }); return; }
+    const g = e.target.closest(".mm-n"); if (!g) { if (sel) { sel = null; draw(); } return; }
+    const n = A[g.dataset.id];
+    if (hidden(n)) { shown[n.id] = 1; sel = n.id; draw(); return; }
+    if (n.depth === 1 && !st.open[n.id]) { st.open[n.id] = 1; save(); }
+    select(n.id, n.depth <= 1);
+  });
+  map.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".mm-n"); if ((e.key === "Enter" || e.key === " ") && g) { e.preventDefault(); moved = false; g.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+  box.addEventListener("click", e => {
+    const t = e.target.closest("[data-mm],[data-mmsel],[data-mmrev],[data-mmg]"); if (!t) return; const d = t.dataset;
+    if (d.mmsel) select(d.mmsel, true);
+    else if (d.mmrev) { const b = A[d.mmrev]; revB = b.id; st.rec = false; BR.forEach(x => { if (x !== b) delete st.open[x.id]; }); Object.values(A).forEach(x => { if ((x === b || x.br === b) && x.c) st.open[x.id] = 1; }); st.open.root = 1; shown = {}; sel = b.id; save(); draw(); fit(sub(b), true, 1); }
+    else if (d.mmg) { const r = rev[revB] || { n: 0 }; rev[revB] = { n: d.mmg === "1" ? r.n + 1 : 0, t: Date.now() }; store.set("mmRev", rev); revB = null; shown = {}; draw(); }
+    else if (d.mm === "fit") fit(visible(), true);
+    else if (d.mm === "in") zoomBy(1.25); else if (d.mm === "out") zoomBy(0.8);
+    else if (d.mm === "open") { Object.values(A).forEach(n => { if (n.c) st.open[n.id] = 1; }); save(); draw(); fit(visible(), true); }
+    else if (d.mm === "close") { st.open = { root: 1 }; if (!narrow()) BR.forEach(b => st.open[b.id] = 1); sel = null; revB = null; save(); draw(); fit(visible(), true); }
+  });
+  $("#mmRec").addEventListener("change", e => { st.rec = e.target.checked; revB = null; shown = {}; save(); draw(); });
+  $("#mmAll").addEventListener("change", e => { st.all = e.target.checked; save(); draw(); });
+  const q = $("#mmQ");
+  $("#mmList").innerHTML = Object.values(A).filter(n => n.depth > 0).map(n => '<option value="' + esc(n.t) + '">').join("");
+  q.addEventListener("change", () => { const v = q.value.trim().toLowerCase(); if (!v) return; const n = Object.values(A).find(x => x.t.toLowerCase() === v) || Object.values(A).find(x => x.depth > 0 && x.t.toLowerCase().includes(v)); if (n) { select(n.id, true); q.select(); } });
+  draw(); fit(visible(), false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { draw(); if (!sel) fit(visible(), false); });
+  new ResizeObserver(() => { if (!sel) fit(visible(), false); }).observe(map);
+  LC_REPLAY.roadmap = () => { draw(); if (!sel) fit(visible(), false); };
 }
-lcOnce("roadmap", rmInit);
+lcOnce("roadmap", mmInit);
 
 /* ---------- khung chương / bài của trang Lý thuyết ----------
    lessonFrame(): đầu bài (chương + tab các bài) và cuối bài (ôn thi: năng lực CKA, thẻ CKAD, bài tập; đã học; bài trước/sau).
