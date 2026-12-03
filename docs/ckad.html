@@ -693,6 +693,30 @@ ol.cycle li::before{content:counter(c);grid-row:span 3;font:600 12px var(--f-mon
 .mm-chip i{font-style:normal;color:var(--muted);font-size:11.5px}
 span.mm-chip{cursor:default;font-weight:600}
 @media (max-width:600px){.mm-map{height:62vh;min-height:360px}}
+/* sơ đồ toàn cảnh: kết nối */
+.aw{fill:none;stroke-width:1.6;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.aw.api{stroke:var(--accent)}.aw.data{stroke:var(--data)}.aw.node{stroke:var(--node)}.aw.ext{stroke:var(--muted)}.aw.traffic{stroke:var(--pkt)}
+.aw.opt{display:none}
+.aw-g.focus .aw{opacity:.14}
+.aw-g.focus .aw.on{display:inline;opacity:1;stroke-width:2.8}
+.aw-h.api{fill:var(--accent)}.aw-h.data{fill:var(--data)}.aw-h.node{fill:var(--node)}.aw-h.ext{fill:var(--muted)}.aw-h.traffic{fill:var(--pkt)}
+.aw-t{font:600 11px var(--f-body);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.aw-t.api{fill:var(--accent)}.aw-t.data{fill:var(--data)}.aw-t.node{fill:var(--node)}.aw-t.ext{fill:var(--muted)}.aw-t.traffic{fill:var(--pkt)}
+.aw-zl{paint-order:stroke;stroke:var(--paper-2);stroke-width:5px;stroke-linejoin:round}
+.aw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.aw-legend span{display:inline-flex;align-items:center;gap:6px}
+.aw-legend i{display:inline-block;width:22px;height:0;border-top:2.5px solid}
+.aw-legend i.api{border-color:var(--accent)}.aw-legend i.data{border-color:var(--data)}.aw-legend i.node{border-color:var(--node)}.aw-legend i.ext{border-color:var(--muted);border-top-style:dashed}.aw-legend i.traffic{border-color:var(--pkt)}
+.aw-legend .btn{margin-left:auto}
+.aw-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--muted)}
+.aw-dot.api{background:var(--accent)}.aw-dot.data{background:var(--data)}.aw-dot.node{background:var(--node)}.aw-dot.traffic{background:var(--pkt)}
+#archDetail .ad-head h3{margin:4px 0 2px}#archDetail .ad-head p{margin:0}
+#archDetail .ad-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:14px;margin-top:12px}
+#archDetail .ad-grid>div{border-top:1px solid var(--line);padding-top:10px;min-width:0}
+#archDetail .ad-grid p{margin:0 0 8px}
+.ad-conn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.ad-conn li{display:flex;gap:8px}
+@media (max-width:900px){#archDetail .ad-grid{grid-template-columns:minmax(0,1fr)}}
 /* 4.1 hành trình request */
 .rf-g rect{transition:stroke .25s,fill .25s}
 .rf-g.on rect{stroke:var(--accent);stroke-width:2.6}

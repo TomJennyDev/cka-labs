@@ -689,6 +689,30 @@ ol.cycle li::before{content:counter(c);grid-row:span 3;font:600 12px var(--f-mon
 .mm-chip i{font-style:normal;color:var(--muted);font-size:11.5px}
 span.mm-chip{cursor:default;font-weight:600}
 @media (max-width:600px){.mm-map{height:62vh;min-height:360px}}
+/* sơ đồ toàn cảnh: kết nối */
+.aw{fill:none;stroke-width:1.6;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.aw.api{stroke:var(--accent)}.aw.data{stroke:var(--data)}.aw.node{stroke:var(--node)}.aw.ext{stroke:var(--muted)}.aw.traffic{stroke:var(--pkt)}
+.aw.opt{display:none}
+.aw-g.focus .aw{opacity:.14}
+.aw-g.focus .aw.on{display:inline;opacity:1;stroke-width:2.8}
+.aw-h.api{fill:var(--accent)}.aw-h.data{fill:var(--data)}.aw-h.node{fill:var(--node)}.aw-h.ext{fill:var(--muted)}.aw-h.traffic{fill:var(--pkt)}
+.aw-t{font:600 11px var(--f-body);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.aw-t.api{fill:var(--accent)}.aw-t.data{fill:var(--data)}.aw-t.node{fill:var(--node)}.aw-t.ext{fill:var(--muted)}.aw-t.traffic{fill:var(--pkt)}
+.aw-zl{paint-order:stroke;stroke:var(--paper-2);stroke-width:5px;stroke-linejoin:round}
+.aw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.aw-legend span{display:inline-flex;align-items:center;gap:6px}
+.aw-legend i{display:inline-block;width:22px;height:0;border-top:2.5px solid}
+.aw-legend i.api{border-color:var(--accent)}.aw-legend i.data{border-color:var(--data)}.aw-legend i.node{border-color:var(--node)}.aw-legend i.ext{border-color:var(--muted);border-top-style:dashed}.aw-legend i.traffic{border-color:var(--pkt)}
+.aw-legend .btn{margin-left:auto}
+.aw-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--muted)}
+.aw-dot.api{background:var(--accent)}.aw-dot.data{background:var(--data)}.aw-dot.node{background:var(--node)}.aw-dot.traffic{background:var(--pkt)}
+#archDetail .ad-head h3{margin:4px 0 2px}#archDetail .ad-head p{margin:0}
+#archDetail .ad-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:14px;margin-top:12px}
+#archDetail .ad-grid>div{border-top:1px solid var(--line);padding-top:10px;min-width:0}
+#archDetail .ad-grid p{margin:0 0 8px}
+.ad-conn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.ad-conn li{display:flex;gap:8px}
+@media (max-width:900px){#archDetail .ad-grid{grid-template-columns:minmax(0,1fr)}}
 /* 4.1 hành trình request */
 .rf-g rect{transition:stroke .25s,fill .25s}
 .rf-g.on rect{stroke:var(--accent);stroke-width:2.6}
@@ -893,13 +917,13 @@ pre.code.rf-ev{font-size:11.8px;line-height:1.55;max-height:420px;overflow:auto;
   <div class="seg" id="archTabs"><button type="button" data-p="all" aria-pressed="true">Toàn cảnh cluster</button><button type="button" data-p="cp" aria-pressed="false">Bên trong control plane</button><button type="button" data-p="node" aria-pressed="false">Bên trong worker node</button></div>
 
   <div class="arch-pane col" data-p="all" style="gap:16px">
-    <div class="split wide">
-      <div class="col">
-        <div class="stage"><svg id="archSvg" viewBox="0 0 1100 760" role="img" aria-label="Sơ đồ kiến trúc toàn cảnh"></svg></div>
-        <div class="controls"><button class="btn" id="archAnim" aria-pressed="true">Tạm dừng luồng watch</button><span class="hint">Chấm cam: request và watch đi qua apiserver, cùng traffic người dùng đi qua Cloud LB tới Gateway.</span></div>
-      </div>
-      <aside class="panel detail" id="archDetail" aria-live="polite"></aside>
+    <div class="stage"><svg id="archSvg" viewBox="0 0 1100 760" role="img" aria-label="Sơ đồ kiến trúc toàn cảnh: bấm một khối để xem nó kết nối với khối nào"></svg></div>
+    <div class="aw-legend">
+      <span><i class="api"></i>Gọi kube-apiserver (HTTPS :6443)</span><span><i class="data"></i>apiserver ↔ etcd</span><span><i class="node"></i>Trong một node</span><span><i class="ext"></i>Ra ngoài cluster</span><span><i class="traffic"></i>Traffic người dùng</span>
+      <button class="btn" id="archAnim" aria-pressed="true">Tạm dừng gói tin</button>
     </div>
+    <p class="small muted" style="margin:-8px 0 0">Mũi tên chỉ về phía bị gọi; bên kia là bên mở kết nối. Bấm một khối để chỉ sáng các kết nối của nó, có thêm cả những đường ẩn (logs/exec, kéo image, CNI, CSI). Lease, Secret, ConfigMap là object nằm trong etcd, còn PKI là file trên đĩa, nên không vẽ thành khối.</p>
+    <aside class="panel detail" id="archDetail" aria-live="polite"></aside>
   </div>
 
   <div class="arch-pane col" data-p="cp" hidden style="gap:16px">
@@ -5125,7 +5149,7 @@ ARCH_INFO.coredns.go = ["dns", "DNS & CoreDNS"];
 ARCH_INFO.pod.go = ["mech", "Animation vòng đời Pod"];
 
 const ARCH = [
-  { id: "client", k: "client", x: 20, y: 24, w: 168, h: 54, cls: "sv-box", t: "kubectl / admin", sub: "kubeconfig → :6443" },
+  { id: "client", k: "client", x: 20, y: 24, w: 168, h: 54, cls: "sv-box", t: "kubectl / admin", sub: "kubeconfig" },
   { id: "ci", k: "ci", x: 200, y: 24, w: 168, h: 54, cls: "sv-box", t: "CI/CD · GitOps", sub: "Helm, Argo CD, Flux" },
   { id: "users", k: "users", x: 380, y: 24, w: 160, h: 54, cls: "sv-box", t: "Người dùng cuối", sub: "HTTPS" },
   { id: "cloudlb", k: "cloudlb", x: 552, y: 24, w: 160, h: 54, cls: "sv-box", t: "Cloud LB", sub: "Service LoadBalancer" },
@@ -5133,80 +5157,157 @@ const ARCH = [
   { id: "storback", k: "storback", x: 906, y: 24, w: 174, h: 54, cls: "sv-box", t: "Lưu trữ thật", sub: "EBS · Ceph · NFS", dash: true },
   { id: "lb", k: "lb", x: 40, y: 132, w: 150, h: 60, cls: "sv-pkt", t: "LB :6443", sub: "HAProxy · kube-vip" },
   { id: "api", k: "api", x: 230, y: 126, w: 230, h: 110, cls: "sv-cp", t: "kube-apiserver ×3", sub: "authn · authz · admission", tcls: "sv-tb" },
-  { id: "etcd", k: "etcd", x: 40, y: 246, w: 190, h: 84, cls: "sv-data", t: "etcd ×3 (Raft)", sub: ":2379 · :2380" },
+  { id: "etcd", k: "etcd", x: 40, y: 246, w: 170, h: 84, cls: "sv-data", t: "etcd ×3 (Raft)", sub: ":2379 · :2380" },
   { id: "sched", k: "sched", x: 500, y: 126, w: 180, h: 54, cls: "sv-cp", t: "kube-scheduler", sub: "leader · :10259" },
   { id: "cm", k: "cm", x: 500, y: 190, w: 180, h: 54, cls: "sv-cp", t: "controller-manager", sub: "leader · :10257" },
   { id: "ccm", k: "ccm", x: 500, y: 254, w: 180, h: 54, cls: "sv-box", t: "cloud-ctrl-mgr", sub: "chỉ trên cloud", dash: true },
   { id: "webhook", k: "webhook", x: 720, y: 126, w: 170, h: 54, cls: "sv-box", t: "Admission webhook", sub: "Kyverno · cert-manager" },
-  { id: "aggr", k: "aggr", x: 720, y: 190, w: 170, h: 54, cls: "sv-box", t: "Aggregated API", sub: "metrics.k8s.io" },
-  { id: "cpk", k: "cpk", x: 720, y: 254, w: 170, h: 54, cls: "sv-node", t: "kubelet + containerd", sub: "chạy static pods" },
-  { id: "lease", k: "lease", x: 910, y: 126, w: 150, h: 54, cls: "sv-box", t: "Lease", sub: "leader · heartbeat" },
-  { id: "pki", k: "pki", x: 910, y: 190, w: 150, h: 54, cls: "sv-box", t: "PKI", sub: "/etc/kubernetes/pki" }
+  { id: "cpk", k: "cpk", x: 720, y: 190, w: 170, h: 54, cls: "sv-node", t: "kubelet + containerd", sub: "chạy 4 static Pod" }
 ];
 [0, 535].forEach((ox, i) => {
   const n = i + 1;
   ARCH.push(
     { id: "kubelet" + n, k: "kubelet", x: 40 + ox, y: 420, w: 150, h: 60, cls: "sv-node", t: "kubelet", sub: "systemd · :10250" },
-    { id: "proxy" + n, k: "proxy", x: 200 + ox, y: 420, w: 150, h: 60, cls: "sv-node", t: "kube-proxy", sub: "DaemonSet" },
-    { id: "cri" + n, k: "cri", x: 360 + ox, y: 420, w: 160, h: 60, cls: "sv-node", t: "containerd", sub: "CRI · shim · runc" },
+    { id: "cri" + n, k: "cri", x: 200 + ox, y: 420, w: 150, h: 60, cls: "sv-node", t: "containerd", sub: "CRI · shim · runc" },
+    { id: "proxy" + n, k: "proxy", x: 360 + ox, y: 420, w: 160, h: 60, cls: "sv-node", t: "kube-proxy", sub: "DaemonSet" },
     { id: "cniplug" + n, k: "cniplug", x: 40 + ox, y: 492, w: 150, h: 54, cls: "sv-pkt", t: "CNI plugin", sub: "veth · IPAM" },
-    { id: "csinode" + n, k: "csinode", x: 200 + ox, y: 492, w: 150, h: 54, cls: "sv-data", t: "CSI node plugin", sub: "DaemonSet" },
-    { id: "devplug" + n, k: "devplug", x: 360 + ox, y: 492, w: 160, h: 54, cls: "sv-box", t: "Device plugin", sub: "GPU · tùy chọn", dash: true }
+    { id: "csinode" + n, k: "csinode", x: 200 + ox, y: 492, w: 150, h: 54, cls: "sv-data", t: "CSI node plugin", sub: "DaemonSet" }
   );
-  const pods = n === 1 ? [["coredns", "CoreDNS", "kube-system"], ["metrics", "metrics-server", "Metrics API"], ["pod", "web-1", "10.244.1.12"]] : [["gwctrl", "Gateway ctrl", "Envoy · L7"], ["csictl", "CSI controller", "provisioner"], ["pod", "db-0", "StatefulSet"]];
+  const pods = n === 1 ? [["coredns", "CoreDNS", "kube-system"], ["metrics", "metrics-server", "kube-system"], ["pod", "web-1", "10.244.1.12"]] : [["pod", "db-0", "StatefulSet"], ["csictl", "CSI controller", "provisioner"], ["gwctrl", "Gateway ctrl", "Envoy · L7"]];
   pods.forEach((p, j) => ARCH.push({ id: "pod" + n + j, k: p[0], x: 40 + ox + j * 162, y: 566, w: 155, h: 58, cls: "sv-box", t: p[1], sub: p[2] }));
-  ARCH.push({ id: "cni" + n, k: "cni", x: 40 + ox, y: 640, w: 480, h: 38, cls: "sv-pkt", t: "Mạng Pod · 10.244." + n + ".0/24 · veth · VXLAN/BGP" });
+  ARCH.push({ id: "cni" + n, k: "cni", x: 40 + ox, y: 640, w: 480, h: 38, cls: "sv-pkt", t: "Mạng Pod · 10.244." + n + ".0/24 · veth" });
   ARCH.push({ id: "kernel" + n, k: "kernel", x: 40 + ox, y: 690, w: 480, h: 54, cls: "sv-data", t: "Linux kernel", sub: "namespaces · cgroups v2 · nftables · overlayfs" });
 });
-const WIRES = [
-  ["client", "M104 78 V132"], ["ci", "M284 78 V104 H160 V132"], ["lb", "M190 162 H230"], ["etcd", "M135 246 V214 H230"],
-  ["sched", "M500 153 H460"], ["cm", "M500 217 H460"], ["ccm", "M500 281 H440 V236"], ["webhook", "M805 126 V110 H420 V126"],
-  ["aggr", "M890 217 H900 V318 H330 V236"], ["cpk", "M805 308 V326 H300 V236"],
-  ["kubelet1", "M115 420 V366 H350 V236"], ["proxy1", "M275 420 V374 H370 V236"], ["kubelet2", "M650 420 V366 H420 V236"], ["proxy2", "M810 420 V374 H440 V236"],
-  ["users", "M540 51 H552"], ["cloudlb", "M632 78 V90 H1092 V556 H652 V566"]
+/* kết nối: [từ, tới, nhãn, loại, đường vẽ (null = chỉ ghi trong bảng), hiện sẵn]. Mũi tên chỉ về phía bị gọi; bên "từ" là bên mở kết nối.
+   loại: api = gọi kube-apiserver · data = etcd · node = trong một node · ext = ra ngoài cluster · traffic = traffic người dùng */
+const CONN = [
+  ["client", "lb", "HTTPS :6443, xác thực bằng kubeconfig", "api", "M104 78 V132", 1],
+  ["ci", "lb", "HTTPS :6443: apply, Helm, Argo CD", "api", "M284 78 V100 H160 V132", 1],
+  ["lb", "api", "chuyển TCP :6443 tới apiserver còn sống", "api", "M190 162 H230", 1],
+  ["api", "etcd", "gRPC :2379, mTLS: đọc, ghi, watch object", "data", "M240 236 V288 H210", 1],
+  ["sched", "api", "watch Pod chưa có node, ghi Binding", "api", "M500 153 H460", 1],
+  ["cm", "api", "watch và tạo/sửa object; giữ Lease leader", "api", "M500 217 H460", 1],
+  ["ccm", "api", "watch Service, Node", "api", "M500 281 H452 V236", 1],
+  ["ccm", "cloudlb", "API của cloud: tạo load balancer", "ext", "M680 268 H700 V78", 1],
+  ["api", "webhook", "HTTPS: hỏi trong pha admission", "api", "M420 126 V112 H805 V126", 1],
+  ["cpk", "api", "kubelet của control plane: status, Lease", "api", "M805 244 V336 H395 V236", 1],
+  ["kubelet1", "api", "watch Pod của node; ghi status; Lease mỗi 10 giây", "api", "M115 420 V366 H262 V236", 1],
+  ["proxy1", "api", "watch Service, EndpointSlice", "api", "M440 420 V236", 1],
+  ["kubelet2", "api", "watch Pod của node; ghi status; Lease mỗi 10 giây", "api", "M650 420 V358 H300 V236", 1],
+  ["proxy2", "api", "watch Service, EndpointSlice", "api", "M975 420 V374 H320 V236", 1],
+  ["api", "kubelet1", "HTTPS :10250: logs, exec, port-forward", "api", "M276 236 V352 H135 V420", 0],
+  ["api", "kubelet2", "HTTPS :10250: logs, exec, port-forward", "api", "M288 236 V350 H670 V420", 0],
+  ["kubelet1", "cri1", "CRI qua unix socket: tạo Pod, container", "node", "M190 450 H200", 1],
+  ["kubelet2", "cri2", "CRI qua unix socket: tạo Pod, container", "node", "M725 450 H735", 1],
+  ["cri1", "cniplug1", "chạy binary CNI khi tạo sandbox của Pod", "node", "M235 480 V485 H150 V492", 0],
+  ["cri2", "cniplug2", "chạy binary CNI khi tạo sandbox của Pod", "node", "M770 480 V485 H685 V492", 0],
+  ["kubelet1", "csinode1", "gRPC qua unix socket: mount volume", "node", "M165 480 V488 H250 V492", 0],
+  ["kubelet2", "csinode2", "gRPC qua unix socket: mount volume", "node", "M700 480 V488 H785 V492", 0],
+  ["cri2", "registry", "HTTPS: kéo image", "ext", "M860 420 V400 H900 V51 H894", 1],
+  ["cri1", "registry", "HTTPS: kéo image", "ext", "M330 420 V404 H490 V96 H809 V78", 0],
+  ["pod21", "storback", "API lưu trữ: tạo, gắn, chụp volume", "ext", "M815 566 V556 H1070 V78", 1],
+  ["pod21", "api", "watch PVC, tạo PV", "api", null, 0],
+  ["users", "cloudlb", "HTTPS", "traffic", "M540 51 H552", 1],
+  ["cloudlb", "pod22", "tới nodePort rồi vào Gateway", "traffic", "M632 78 V92 H1092 V595 H1054", 1],
+  ["pod22", "pod12", "HTTP tới Pod ứng dụng, đi qua mạng Pod", "traffic", "M976 624 V659 H441 V624", 0],
+  ["pod22", "api", "watch Gateway, HTTPRoute, EndpointSlice", "api", null, 0],
+  ["cni1", "cni2", "VXLAN hoặc BGP giữa các node", "node", "M520 659 H575", 1],
+  ["pod10", "api", "watch Service, EndpointSlice để trả lời DNS", "api", "M40 595 H30 V372 H250 V236", 0],
+  ["pod11", "kubelet1", "HTTPS :10250: lấy CPU/RAM", "node", "M279 566 V556 H195 V470 H190", 0],
+  ["api", "pod11", "chuyển tiếp /apis/metrics.k8s.io (APIService)", "api", null, 0],
+  ["cniplug1", "api", "agent CNI watch Node, NetworkPolicy", "api", null, 0],
+  ["cniplug2", "api", "agent CNI watch Node, NetworkPolicy", "api", null, 0]
 ];
+/* bảng gọn cho từng khối: [là gì, chạy ở đâu, khi hỏng] */
+const ARCH_BRIEF = {
+  client: ["Người vận hành gọi API của cluster bằng kubectl.", "Máy của bạn; kubeconfig ở ~/.kube/config.", "Unauthorized: sai chứng chỉ hoặc token trong kubeconfig."],
+  ci: ["Pipeline hoặc GitOps (Argo CD, Flux) đưa manifest từ Git vào cluster.", "Ngoài cluster, hoặc Deployment trong cluster.", "Forbidden: ServiceAccount của CI thiếu quyền RBAC."],
+  users: ["Người dùng ứng dụng, đi vào qua load balancer.", "Internet.", "Xem bài 4.1 Hành trình một request."],
+  cloudlb: ["Load balancer đứng trước các node, do cloud-controller-manager tạo.", "Hạ tầng cloud; on-prem dùng MetalLB.", "EXTERNAL-IP đứng <pending>: không có gì tạo LB."],
+  registry: ["Kho image mà containerd trên mỗi node kéo về.", "docker.io, ghcr.io hoặc registry nội bộ.", "ImagePullBackOff: sai tên, tag hoặc thiếu imagePullSecrets."],
+  storback: ["Ổ đĩa thật phía sau PersistentVolume.", "EBS, Ceph, NFS… nằm ngoài cluster.", "PVC Pending, Pod kẹt ContainerCreating."],
+  lb: ["Một địa chỉ cố định đứng trước 3 apiserver (HA).", "HAProxy + keepalived, kube-vip hoặc LB của cloud.", "Mọi lệnh kubectl timeout dù apiserver vẫn chạy."],
+  api: ["Cửa duy nhất vào cluster: kiểm tra request rồi lưu vào etcd. Mọi thành phần khác chỉ nói chuyện với nó.", "Static Pod trên control plane, cổng 6443.", "kubectl báo connection refused tới :6443."],
+  etcd: ["Kho key-value lưu mọi object dưới /registry/. Chỉ apiserver được đọc/ghi.", "Static Pod, dữ liệu ở /var/lib/etcd.", "apiserver restart liên tục; mất quorum thì không ghi được gì."],
+  sched: ["Chọn node cho Pod mới; không tự chạy container.", "Static Pod, chỉ một bản là leader.", "Pod đứng Pending, không có event nào."],
+  cm: ["Chạy các controller (Deployment, ReplicaSet, Node, Job…) kéo thực tế về đúng spec.", "Static Pod, chỉ một bản là leader.", "Tạo Deployment mà không thấy ReplicaSet hay Pod."],
+  ccm: ["Nối cluster với cloud: tạo LB, route, theo dõi máy ảo.", "Chỉ có trên cloud.", "Service LoadBalancer đứng <pending>."],
+  webhook: ["Dịch vụ apiserver hỏi trước khi lưu object, để sửa hoặc chặn.", "Pod trong cluster (Kyverno, cert-manager…).", "Tạo object lỗi \"admission webhook … denied\" hoặc timeout."],
+  cpk: ["kubelet + containerd trên node control plane, chạy apiserver, etcd, scheduler, controller-manager dưới dạng static Pod.", "systemd; manifest ở /etc/kubernetes/manifests.", "Thành phần control plane chết không được dựng lại."],
+  kubelet: ["Agent trên mỗi node: chạy các Pod được gán cho node và báo trạng thái.", "systemd (không phải Pod), cổng 10250.", "Node NotReady sau khoảng 50 giây mất Lease."],
+  proxy: ["Biến Service thành rule iptables, nftables hoặc IPVS trên node.", "DaemonSet.", "Gọi ClusterIP timeout trên node đó."],
+  cri: ["Container runtime: kéo image, tạo sandbox và container qua runc.", "systemd, socket /run/containerd/containerd.sock.", "Pod kẹt ContainerCreating, node NotReady."],
+  cniplug: ["Cấp IP và nối mạng cho Pod; agent lo route giữa node và NetworkPolicy.", "Binary /opt/cni/bin + agent DaemonSet.", "\"cni plugin not initialized\", node NotReady."],
+  csinode: ["Mount volume vào node theo lệnh của kubelet.", "DaemonSet.", "Pod kẹt ContainerCreating, event FailedMount."],
+  coredns: ["DNS nội bộ: tên Service → ClusterIP.", "Deployment trong kube-system.", "Gọi bằng IP được, gọi bằng tên thì không."],
+  metrics: ["Lấy CPU/RAM từ kubelet cho kubectl top và HPA.", "Deployment trong kube-system.", "kubectl top báo Metrics API not available."],
+  pod: ["Ứng dụng của bạn: một hoặc vài container chung IP.", "Trên node do scheduler chọn.", "Xem bài 8.2 Cây chẩn đoán."],
+  gwctrl: ["Proxy L7 đọc Gateway/Ingress và đưa traffic vào Pod.", "Deployment + Service LoadBalancer.", "404, 502, 503 trả về từ controller."],
+  csictl: ["Tạo và gắn ổ đĩa cho PVC.", "Deployment.", "PVC đứng Pending."],
+  cni: ["Mạng phẳng: mọi Pod gọi được nhau bằng IP thật, kể cả khác node.", "veth + route hoặc VXLAN trên mỗi node.", "Cùng node gọi được, khác node thì không."],
+  kernel: ["Nơi container thật sự chạy: namespace, cgroup, nftables, overlayfs.", "Linux trên mỗi node.", "Xem bài 1.3 Bên trong Linux."]
+};
 let archSel = null, archOn = !RM;
+const archBox = id => ARCH.find(b => b.id === id);
 function buildArch() {
   const s = $("#archSvg");
+  const defs = el("defs", {}, s);
+  ["api", "data", "node", "ext", "traffic"].forEach(k => { const m = el("marker", { id: "aw-" + k, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs); el("path", { d: "M0 0 L10 5 L0 10 z", class: "aw-h " + k }, m); });
   txt(s, 20, 14, "BÊN NGOÀI CLUSTER", "sv-lbl");
   el("rect", { x: 20, y: 98, width: 1060, height: 252, rx: 12, class: "sv-zonefill" }, s);
-  txt(s, 36, 118, "CONTROL PLANE · cp-1, cp-2, cp-3 · static pods", "sv-lbl");
+  txt(s, 36, 118, "CONTROL PLANE · cp-1, cp-2, cp-3", "sv-lbl");
+  [20, 555].forEach(x => el("rect", { x, y: 384, width: 525, height: 372, rx: 12, class: "sv-zonefill" }, s));
+  const wireG = el("g", { class: "aw-g" }, s);
   [[20, "WORKER-1 · 10.0.0.11"], [555, "WORKER-2 · 10.0.0.12"]].forEach(([x, l]) => {
-    el("rect", { x, y: 384, width: 525, height: 372, rx: 12, class: "sv-zonefill" }, s);
-    txt(s, x + 16, 406, l, "sv-lbl");
-    txt(s, x + 20, 560, "POD", "sv-lbl").style.fontSize = "9.5px";
+    txt(s, x + 16, 406, l, "sv-lbl aw-zl");
+    txt(s, x + 20, 560, "POD", "sv-lbl aw-zl").style.fontSize = "9.5px";
   });
-  const wireG = el("g", {}, s);
-  WIRES.forEach(([id, d]) => el("path", { d, class: "sv-wire", id: "w-" + id }, wireG));
-  el("path", { d: "M520 659 H575", class: "sv-wire", "stroke-dasharray": "5 4", id: "w-vx" }, wireG);
+  CONN.forEach((c, i) => { if (!c[4]) return; const p = el("path", { d: c[4], class: "aw " + c[3] + (c[5] ? "" : " opt"), id: "cw-" + i, "marker-end": "url(#aw-" + c[3] + ")" }, wireG); if (c[3] === "ext") p.setAttribute("stroke-dasharray", "6 4"); });
   ARCH.forEach(c => {
     const g = box(s, c);
     g.classList.add("comp"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
     g.setAttribute("aria-label", c.t); g.dataset.k = c.k; g.dataset.id = c.id;
   });
+  el("g", { id: "awLbl" }, s);
   s.addEventListener("click", e => { const g = e.target.closest(".comp"); if (g) selectArch(g); });
   s.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".comp")) { e.preventDefault(); selectArch(e.target.closest(".comp")); } });
+  $("#archDetail").addEventListener("click", e => { const b = e.target.closest("[data-awsel]"); if (b) selectArch($("#b-" + b.dataset.awsel)); });
   selectArch($("#b-api"));
   $("#archAnim").addEventListener("click", e => {
     archOn = !archOn; e.currentTarget.setAttribute("aria-pressed", archOn);
-    e.currentTarget.textContent = archOn ? "Tạm dừng luồng watch" : "Chạy luồng watch";
+    e.currentTarget.textContent = archOn ? "Tạm dừng gói tin" : "Chạy gói tin";
   });
-  if (RM) { $("#archAnim").textContent = "Chạy luồng watch"; $("#archAnim").setAttribute("aria-pressed", "false"); }
-  const busy = WIRES.filter(w => !["users", "cloudlb", "client", "ci"].includes(w[0]));
+  if (RM) { $("#archAnim").textContent = "Chạy gói tin"; $("#archAnim").setAttribute("aria-pressed", "false"); }
   setInterval(() => {
     if (!archOn || current !== "arch" || archPane !== "all" || document.hidden) return;
-    const r = Math.random();
-    const w = r < .12 ? WIRES.find(x => x[0] === "cloudlb") : r < .2 ? WIRES.find(x => x[0] === "client") : busy[Math.floor(Math.random() * busy.length)];
-    packetOnPath(s, $("#w-" + w[0]), w[0] === "cloudlb" || w[0] === "client" ? false : Math.random() < .5, { dur: w[0] === "cloudlb" ? 1800 : 1100, r: 5 });
-  }, 380);
+    const mine = archSel ? CONN.map((c, i) => [c, i]).filter(([c]) => c[4] && (c[0] === archSel.dataset.id || c[1] === archSel.dataset.id)) : [];
+    const pool = mine.length ? mine : CONN.map((c, i) => [c, i]).filter(([c]) => c[4] && c[5]);
+    const [c, i] = pool[Math.floor(Math.random() * pool.length)];
+    packetOnPath(s, $("#cw-" + i), false, { dur: c[4].length > 30 ? 1700 : 1000, r: 5, cls: c[3] === "traffic" ? "" : "blue" });
+  }, 520);
   buildArchTabs(); buildCp(); buildNodeIn(); buildCompTable();
 }
 function selectArch(g) {
+  if (!g) return;
   if (archSel) archSel.classList.remove("sel");
-  $$("#archSvg .sv-wire").forEach(w => w.classList.remove("on"));
   archSel = g; g.classList.add("sel");
-  const w = $("#w-" + g.dataset.id) || $("#w-" + g.dataset.k); if (w) w.classList.add("on");
-  renderDetail($("#archDetail"), ARCH_INFO[g.dataset.k]);
+  const id = g.dataset.id, lbl = $("#awLbl"); lbl.innerHTML = "";
+  $("#archSvg .aw-g").classList.add("focus");
+  const mine = CONN.map((c, i) => [c, $("#cw-" + i)]).filter(([c, p]) => p && (c[0] === id || c[1] === id));
+  CONN.forEach((c, i) => { const p = $("#cw-" + i); if (p) p.classList.toggle("on", c[0] === id || c[1] === id); });
+  if (mine.length <= 5) mine.forEach(([c, p]) => { const L = p.getTotalLength(); if (L < 80) return; const pt = p.getPointAtLength(L / 2), t = txt(lbl, Math.max(90, Math.min(1010, pt.x)), pt.y - 6, c[2].split(":")[0].split(",")[0], "aw-t", "middle"); t.classList.add(c[3]); });
+  renderArch($("#archDetail"), g.dataset.k, id);
+}
+function renderArch(p, k, id) {
+  const d = ARCH_INFO[k] || {}, b = ARCH_BRIEF[k] || [d.role || "", d.run || "", d.fail || ""], name = x => (archBox(x) || {}).t || x;
+  const conns = CONN.filter(c => c[0] === id || c[1] === id);
+  p.innerHTML = '<div class="ad-head"><span class="pill cp">' + esc(d.tag || "") + "</span><h3>" + esc(d.t || name(id)) + "</h3><p>" + esc(b[0]) + "</p></div>" +
+    '<div class="ad-grid"><div><div class="k">Kết nối</div>' + (conns.length ? '<ul class="ad-conn">' + conns.map(c => { const out = c[0] === id, o = out ? c[1] : c[0]; return '<li><span class="aw-dot ' + c[3] + '"></span><span>' + (out ? "gọi tới " : "được gọi bởi ") + '<button type="button" class="linkbtn" data-awsel="' + o + '">' + esc(name(o)) + "</button>: " + esc(c[2]) + "</span></li>"; }).join("") + "</ul>" : '<p class="small muted">Không mở kết nối mạng nào; xem dòng "Chạy ở đâu".</p>') + "</div>" +
+    '<div><div class="k">Chạy ở đâu</div><p class="small">' + esc(b[1]) + '</p><div class="k">Khi hỏng</div><p class="small">' + esc(b[2]) + "</p></div>" +
+    '<div><div class="k">Kiểm tra</div><div class="dcmd"></div></div></div>';
+  if (d.check) p.querySelector(".dcmd").appendChild(codeBlock(d.check));
+  if (d.ctrls) { const w = document.createElement("div"); w.className = "kv"; w.innerHTML = '<div><div class="k">Các controller bên trong · bấm để mở</div><div class="comp-cx">' + CM_LIST.map((c, j) => '<button type="button" data-ctrl="' + j + '">' + esc(c[0]) + "</button>").join("") + "</div></div>"; p.appendChild(w); }
+  if (d.go) { const a = document.createElement("p"); a.className = "small"; a.style.margin = "10px 0 0"; const [m, sub] = d.go[0].split("-"); a.innerHTML = m === "arch" ? '<button type="button" class="linkbtn" data-pane="' + sub + '">' + esc(d.go[1]) + " →</button>" : '<a href="#' + m + '" data-go="' + m + '" style="font-weight:600;text-decoration:none">' + esc(d.go[1]) + " →</a>"; p.appendChild(a); }
 }
 function renderDetail(p, d) {
   p.innerHTML = '<span class="pill cp">' + esc(d.tag) + '</span><h3 style="margin-top:8px">' + esc(d.t) + "</h3><p>" + esc(d.role) + '</p><div class="kv"><div><div class="k">Chạy trên Linux thế nào</div><p class="small">' + esc(d.run) + '</p></div><div><div class="k">Kiểm tra</div><div class="dcmd"></div></div>' + (d.fail ? '<div><div class="k">Triệu chứng khi hỏng</div><p class="small">' + esc(d.fail) + "</p></div>" : "") + "</div>";
