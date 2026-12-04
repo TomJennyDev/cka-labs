@@ -703,6 +703,7 @@ span.mm-chip{cursor:default;font-weight:600}
 .aw-h.api{fill:var(--accent)}.aw-h.data{fill:var(--data)}.aw-h.node{fill:var(--node)}.aw-h.ext{fill:var(--muted)}.aw-h.traffic{fill:var(--pkt)}
 .aw-t{font:600 11px var(--f-body);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .aw-t.api{fill:var(--accent)}.aw-t.data{fill:var(--data)}.aw-t.node{fill:var(--node)}.aw-t.ext{fill:var(--muted)}.aw-t.traffic{fill:var(--pkt)}
+.ed-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}.ed-steps>li>b{display:block;margin-bottom:4px}
 .aw-zl{paint-order:stroke;stroke:var(--paper-2);stroke-width:5px;stroke-linejoin:round}
 .aw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--muted)}
 .aw-legend span{display:inline-flex;align-items:center;gap:6px}
@@ -976,6 +977,83 @@ pre.code.rf-ev{font-size:11.8px;line-height:1.55;max-height:420px;overflow:auto;
         <div class="controls" style="margin-bottom:8px"><button class="btn primary" id="etcdWrite">▶ Ghi một key</button><label class="f" style="flex-direction:row;align-items:center;gap:8px">Số member chết <select id="etcdDown"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label></div>
         <div class="stage sm" style="border:0"><svg id="etcdSvg" viewBox="0 -20 700 290" role="img" aria-label="etcd Raft"></svg></div>
         <p class="small muted">Leader nhận mọi lệnh ghi, gửi cho follower và chỉ xác nhận khi đa số (quorum = n/2 + 1) đã lưu. 3 member chịu mất 1; 5 member chịu mất 2. Mất quorum thì apiserver không ghi được gì.</p>
+        <h4>Ví dụ: một Deployment nằm trong etcd ra sao</h4>
+        <p class="small muted" style="margin:0 0 8px">Tên key, định dạng value, các byte đầu và cách đọc là đúng như apiserver ghi. Số revision, UID và các chuỗi giữa value là ví dụ: chạy lại các lệnh trên cluster kubeadm của bạn để thấy số thật.</p>
+        <ol class="ed-steps">
+          <li><b>Đặt alias cho etcdctl</b> (trên node control plane, etcd bật TLS hai chiều):
+            <div class="codewrap"><pre class="code" data-hl>E="sudo etcdctl --endpoints=https://127.0.0.1:2379 \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key"</pre></div></li>
+          <li><b>Một lệnh tạo ra nhiều key.</b> apiserver ghi 1 key cho Deployment; controller tạo tiếp ReplicaSet, 2 Pod và vài Event, mỗi thứ một key riêng:
+            <div class="codewrap"><pre class="code">$ kubectl create deployment web --image=nginx:1.27 --replicas=2
+$ $E get /registry --prefix --keys-only | grep 'default/web'
+/registry/deployments/default/web
+/registry/events/default/web.18a3c1f2a9b4c3d2
+/registry/pods/default/web-7c5ddbdf54-4xk2p
+/registry/pods/default/web-7c5ddbdf54-9tqzm
+/registry/replicasets/default/web-7c5ddbdf54</pre></div>
+            <p class="small" style="margin:4px 0 0">Key là <code>/registry/&lt;loại&gt;/&lt;namespace&gt;/&lt;tên&gt;</code>, không có <code>apps/v1</code>: phiên bản API nằm trong value.</p></li>
+          <li><b>Mỗi key kèm 3 con số.</b>
+            <div class="codewrap"><pre class="code">$ $E get /registry/deployments/default/web -w fields | grep -E 'Key|Revision|Version'
+"Key" : "/registry/deployments/default/web"
+"CreateRevision" : 48211
+"ModRevision" : 48230
+"Version" : 4
+$ kubectl get deploy web -o jsonpath='{.metadata.resourceVersion}'
+48230</pre></div>
+            <p class="small" style="margin:4px 0 0"><code>CreateRevision</code>: revision lúc tạo. <code>ModRevision</code>: lần ghi gần nhất, chính là <code>resourceVersion</code> kubectl thấy. <code>Version</code>: số lần key bị ghi (tạo + các lần controller cập nhật status). Revision tăng chung cho cả etcd, không riêng từng key.</p></li>
+          <li><b>Value là protobuf, không phải JSON hay YAML.</b>
+            <div class="codewrap"><pre class="code">$ $E get /registry/deployments/default/web --print-value-only | hexdump -C | head -3
+00000000  6b 38 73 00 0a 15 0a 07  61 70 70 73 2f 76 31 12  |k8s.....apps/v1.|
+00000010  0a 44 65 70 6c 6f 79 6d  65 6e 74 12 b4 0c 0a a6  |.Deployment.....|
+00000020  05 0a 03 77 65 62 1a 07  64 65 66 61 75 6c 74 …   |...web..default.|</pre></div>
+            <div class="tbl" style="margin-top:6px"><table><thead><tr><th>Byte</th><th>Nghĩa</th></tr></thead><tbody>
+              <tr><td><code>6b 38 73 00</code></td><td>Chữ <code>k8s\0</code>: dấu hiệu value do Kubernetes ghi bằng protobuf</td></tr>
+              <tr><td><code>0a 15</code></td><td>Khối TypeMeta, dài 21 byte</td></tr>
+              <tr><td><code>0a 07 …</code> / <code>12 0a …</code></td><td><code>apps/v1</code> (7 byte) và <code>Deployment</code> (10 byte)</td></tr>
+              <tr><td><code>12 b4 0c</code></td><td>Bắt đầu object thật, dài 1588 byte (độ dài tùy object)</td></tr>
+              <tr><td><code>0a 03 …</code> / <code>1a 07 …</code></td><td>metadata: name <code>web</code>, namespace <code>default</code>; sau đó là spec rồi status</td></tr>
+            </tbody></table></div>
+            <p class="small" style="margin:4px 0 0">Object có sẵn của Kubernetes lưu bằng protobuf để gọn và nhanh; custom resource (CRD) lưu bằng JSON.</p></li>
+          <li><b>Giải mã ra YAML</b> bằng <code>auger</code> (công cụ của etcd-io); <code>strings</code> cũng đủ để nhìn các chuỗi bên trong:
+            <div class="codewrap"><pre class="code">$ $E get /registry/deployments/default/web --print-value-only | auger decode
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: default
+  uid: 2c7e1f4a-93b1-4d0e-a6f2-5b8e0c1d7a39
+  generation: 1
+  labels: {app: web}
+  managedFields: [...]
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  template: {...image: nginx:1.27...}
+status:
+  replicas: 2
+  readyReplicas: 2</pre></div>
+            <p class="small" style="margin:4px 0 0">Không có <code>resourceVersion</code> trong value: apiserver xóa nó trước khi ghi và điền lại từ <code>ModRevision</code> khi đọc. spec và status nằm chung một value.</p></li>
+          <li><b>etcd giữ các bản cũ</b> cho tới khi bị dọn (compaction, apiserver chạy mỗi 5 phút):
+            <div class="codewrap"><pre class="code">$ kubectl scale deploy web --replicas=3
+$ $E get /registry/deployments/default/web -w fields | grep ModRevision
+"ModRevision" : 48302
+$ $E get /registry/deployments/default/web --rev=48230 --print-value-only | auger decode | grep -m1 replicas
+  replicas: 2
+# sau compaction:
+Error: etcdserver: mvcc: required revision has been compacted</pre></div>
+            <p class="small" style="margin:4px 0 0">Watch dựa trên chính các revision này: controller xin "mọi thay đổi từ revision X", và nếu X đã bị dọn thì phải list lại từ đầu.</p></li>
+          <li><b>Secret nằm ở dạng chữ rõ.</b>
+            <div class="codewrap"><pre class="code">$ kubectl create secret generic db --from-literal=password='S3cr3t!'
+$ $E get /registry/secrets/default/db --print-value-only | strings | grep -A1 password
+password
+S3cr3t!</pre></div>
+            <p class="small" style="margin:4px 0 0">base64 chỉ là cách API hiển thị Secret; trong etcd mật khẩu nằm nguyên văn. Ai có file backup etcd là đọc được. Bật EncryptionConfiguration (ví dụ <code>aescbc</code>) thì value đổi thành:</p>
+            <div class="codewrap"><pre class="code">00000000  6b 38 73 3a 65 6e 63 3a  61 65 73 63 62 63 3a 76  |k8s:enc:aescbc:v|
+00000010  31 3a 6b 65 79 31 3a 8f  3a 11 c4 52 9e 07 d1 …   |1:key1:.:..R....|</pre></div>
+            <p class="small" style="margin:4px 0 0">Phần sau <code>key1:</code> là dữ liệu đã mã hóa. Secret cũ chỉ được mã hóa khi ghi lại: <code>kubectl get secrets -A -o json | kubectl replace -f -</code>.</p></li>
+        </ol>
         <div class="cpc-tail"></div>
       </div>
 
@@ -10792,7 +10870,7 @@ const MMT = { id: "root", t: "Kubernetes", d: "Nền tảng chạy container tr�
   { id: "b1", t: "Kiến trúc cluster", wk: "Tuần 1", side: 1, d: "Các thành phần tạo nên một cluster và cách chúng phối hợp.", l: "arch", c: [
     { id: "cp", t: "Control plane", d: "Bộ não của cluster: nhận lệnh, lưu trạng thái, ra quyết định. Với kubeadm, các thành phần chạy dưới dạng static Pod trên node control plane.", k: "k get pods -n kube-system\nls /etc/kubernetes/manifests", l: "arch", c: [
       { id: "apiserver", t: "kube-apiserver", d: "Cửa duy nhất của cluster, nghe cổng 6443. Mọi lệnh kubectl và mọi thành phần đều đi qua nó: xác thực → phân quyền → admission → ghi etcd.", l: "flow" },
-      { id: "etcd", t: "etcd", d: "Kho key-value lưu toàn bộ trạng thái cluster. Chỉ apiserver đọc/ghi trực tiếp. Mất etcd là mất cluster, nên phải sao lưu.", k: "etcdctl snapshot save /opt/etcd.db", l: "ops" },
+      { id: "etcd", t: "etcd", d: "Kho key-value lưu toàn bộ trạng thái cluster: mỗi object một key /registry/<loại>/<namespace>/<tên>, value là protobuf chứa cả spec lẫn status. Chỉ apiserver đọc/ghi trực tiếp. Mất etcd là mất cluster, nên phải sao lưu. Ví dụ chi tiết ở bài 1.1, thẻ etcd.", k: "etcdctl get /registry --prefix --keys-only\netcdctl snapshot save /opt/etcd.db", l: "arch" },
       { id: "sched", t: "kube-scheduler", d: "Chọn node cho Pod chưa có nodeName: loại node không đạt (Filter), chấm điểm node còn lại (Score), rồi ghi nodeName. Không tự chạy Pod.", l: "sched" },
       { id: "cmgr", t: "kube-controller-manager", d: "Chạy các controller (Deployment, ReplicaSet, Node, Job, EndpointSlice…). Mỗi controller liên tục kéo thực tế về đúng spec.", l: "mech" },
       { id: "ccm", t: "cloud-controller-manager", d: "Nói chuyện với nhà cung cấp cloud: tạo load balancer cho Service LoadBalancer, quản lý route và máy ảo. Cluster tự dựng thường không có.", l: "arch" }] },
