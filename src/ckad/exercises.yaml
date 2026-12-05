@@ -218,8 +218,10 @@
   mins: 6
   task: |
     Namespace ck-multi. Pod metrics có container app (busybox:1.36) cứ 3 giây ghi một dòng dạng "cpu=37,mem=512" vào /var/log/raw.log.
-    Thêm container adapter (busybox:1.36) đọc file đó và in ra stdout dạng "CPU 37% MEM 512Mi".
-  hint: "Hai container chung emptyDir; adapter dùng tail -F | awk (nhớ fflush để log ra ngay)"
+    Thêm container adapter (busybox:1.36) đọc file đó và in ra stdout dạng "CPU 37% MEM 512Mi". Lệnh cho adapter được cho sẵn (đề thi thật cũng thường cho sẵn lệnh, phần bị chấm là YAML):
+      tail -F /var/log/raw.log | awk -F'[=,]' '{print "CPU " $2 "% MEM " $4 "Mi"; fflush()}'
+    Việc của bạn: viết Pod có hai container dùng chung một volume emptyDir gắn ở /var/log.
+  hint: "Khai volumes: [{name: logs, emptyDir: {}}] ở spec, rồi volumeMounts cùng tên ở cả hai container. Lệnh adapter đặt trong command: [\"sh\", \"-c\", \"...\"]"
   sol: |
     k config set-context --current --namespace=ck-multi
     cat <<'EOF' | k apply -f -

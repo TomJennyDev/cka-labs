@@ -131,7 +131,7 @@ function exItem(e, open, pre) {
     '<div class="controls" style="margin:0"><button type="button" class="btn" data-hint>Gợi ý</button><label class="check"><input type="checkbox" data-done="' + e.id + '"' + (d ? " checked" : "") + '> Đã làm xong</label>' +
     (tested ? '<span class="ck-badge ok" title="tools/check_ckad.py">lời giải đã chạy thử trên cluster</span>' : '<span class="ck-badge no">cần podman/Helm: chưa chạy tự động</span>') + "</div>" +
     '<div class="hint" hidden data-hintbox>' + esc(e.hint) + "</div>" +
-    det("Lời giải", code(e.sol)) + det("Lệnh kiểm tra", code(e.check)) +
+    det("Lời giải", code(e.sol)) + det("Tự chấm (script, không phải đề)", '<p class="small muted" style="margin:0 0 6px">Đây là script chấm bài, không phải đề: bạn không cần hiểu hay tự viết nó. Làm xong thì dán vào terminal; không in lỗi và mã thoát 0 (<code>echo $?</code>) là đạt.</p>' + code(e.check)) +
     '<div class="ck-links"><span class="small muted">Năng lực: ' + esc(t.t) + "</span>" + theoryLink(e.d, e.tp) + e.src.map(srcChip).join("") + "</div></div></details>";
 }
 function exWire(sec, after) {
@@ -195,7 +195,7 @@ function mockRender() {
   h += m.ids.map((id, i) => {
     const e = EX.find(x => x.id === id), r = m.res[id];
     return '<div class="ck-mtask' + (r ? " " + r : "") + '"><div class="hd"><span class="ck-dom dom-' + e.d + '">' + (i + 1) + "</span><b>" + esc(e.title) + '</b><span class="mins small muted">' + e.mins + " điểm</span></div>" +
-      '<div class="task" style="white-space:pre-line;font-size:14px">' + esc(e.task.trim()) + "</div>" + det("Lệnh kiểm tra", code(e.check)) + det("Lời giải", code(e.sol)) +
+      '<div class="task" style="white-space:pre-line;font-size:14px">' + esc(e.task.trim()) + "</div>" + det("Tự chấm (script, không phải đề)", '<p class="small muted" style="margin:0 0 6px">Đây là script chấm bài, không phải đề: bạn không cần hiểu hay tự viết nó. Làm xong thì dán vào terminal; không in lỗi và mã thoát 0 (<code>echo $?</code>) là đạt.</p>' + code(e.check)) + det("Lời giải", code(e.sol)) +
       '<div class="controls" style="margin:0"><button class="btn" type="button" data-mr="pass" data-id="' + id + '"' + (r === "pass" ? ' aria-pressed="true"' : "") + ">✓ Đạt</button><button class=\"btn\" type=\"button\" data-mr=\"fail\" data-id=\"" + id + '"' + (r === "fail" ? ' aria-pressed="true"' : "") + ">✕ Chưa đạt</button></div></div>";
   }).join("");
   box.innerHTML = h; addCopies(box);
