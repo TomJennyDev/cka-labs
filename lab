@@ -27,6 +27,14 @@ ${C_B}CKA Labs${C_0}
   ./lab doctor             Kiểm tra công cụ và cluster
   ./lab exam-hosts         Cài kubectl + kubeconfig + alias k lên mọi node (luyện kiểu "ssh <host>" như phòng thi)
 
+  ${C_B}CKAD${C_0} (42 bài, mỗi bài một namespace riêng)
+  ./lab ckad list          Danh sách bài CKAD
+  ./lab ckad start <id>    Tạo namespace sạch, dựng tình huống, đặt namespace mặc định (vd: ./lab ckad start b-adapter)
+  ./lab ckad check <id>    Chấm bài
+  ./lab ckad hint <id>     Xem đề và gợi ý
+  ./lab ckad solution <id> Xem lời giải
+  ./lab ckad reset <id>    Xóa namespace và file bài đã tạo
+
 Đáp án dạng file ghi vào: $ANS
 EOF
 }
@@ -76,5 +84,19 @@ case "$cmd" in
     else echo "  ${C_BAD}✘${C_0} chưa kết nối được cluster"; fi ;;
   exam-hosts)
     exam_hosts && echo "${C_OK}✔ Mọi node đã có kubectl, kubeconfig và alias k. Vào node: ./lab ssh <node>${C_0}" ;;
+  ckad)
+    sub="${1:-list}"; id="${2:-}"; base="$ROOT/labs-ckad"
+    if [ "$sub" != list ]; then [ -n "$id" ] || die "Dùng: ./lab ckad $sub <id>  (xem ./lab ckad list)"; [ -d "$base/$id" ] || die "Không có bài CKAD '$id'. Xem ./lab ckad list"; fi
+    case "$sub" in
+      list|ls) sed -n '/^| `/p' "$base/README.md" | awk -F'|' '{gsub(/`/,"",$2); printf "%-14s %-26s %-4s %s\n", $2, $3, $5, $4}' ;;
+      start|setup) bash "$base/$id/setup.sh" || die "Dựng tình huống thất bại" ;;
+      check|verify) bash "$base/$id/check.sh" ;;
+      hint|task) cat "$base/$id/README.md" ;;
+      solution|solve)
+        if [ -t 0 ]; then read -r -p "Đã tự làm thử chưa? Xem lời giải? [y/N] " a; [ "$a" = y ] || exit 0; fi
+        cat "$base/$id/SOLUTION.md" ;;
+      reset|cleanup) bash "$base/$id/reset.sh" ;;
+      *) die "Lệnh ckad không có: $sub (list, start, check, hint, solution, reset)" ;;
+    esac ;;
   help|-h|--help|*) usage ;;
 esac

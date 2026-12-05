@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Sinh tự động từ src/ckad/exercises.yaml bởi tools/build.py. Đừng sửa tay.
+set -o pipefail
+shopt -s expand_aliases
+alias k=kubectl
+S=""; [ "$(id -u)" = 0 ] || S=sudo
+mkd() { $S mkdir -p "$1"; $S chown "$(id -u):$(id -g)" "$1"; }
+log=$(mktemp)
+(
+set -e
+test "$(k get deploy prod-web -n ck-kz -o jsonpath='{.spec.replicas}|{.spec.template.spec.containers[0].image}')" = "3|nginx:1.28"
+k get cm -n ck-kz -o name | grep -q 'configmap/prod-web-cfg-'
+) >"$log" 2>&1
+rc=$?
+if [ $rc -eq 0 ]; then echo "✔ Đạt: Kustomize base và overlay prod"
+else echo "✘ Chưa đạt (mã $rc). Vài dòng cuối của bước chấm:"; tail -5 "$log"; fi
+rm -f "$log"
+exit $rc

@@ -8,9 +8,18 @@ Bộ **46 bài lab thực hành** để thi Certified Kubernetes Administrator (
 |---|---|
 | **Lý thuyết** [`docs/learn.html`](docs/learn.html) | Lý thuyết CKA và CKAD trong 9 chương theo domain thi: 0 Bắt đầu (kỳ thi, đề cương) · 1 Kiến trúc & cơ chế · 2 Workload & ứng dụng · 3 Scheduling & tài nguyên · 4 Mạng (Mạng Pod & CNI, Service, DNS, Ingress, Gateway API, NetworkPolicy) · 5 Storage (Volume trong Pod, PV & PVC, StorageClass & CSI) · 6 Bảo mật · 7 Vận hành cluster · 8 Troubleshooting & observability, cộng phần Tra cứu (**Thư viện YAML** 29 mẫu đã kiểm trên cluster, khái niệm, cheatsheet CKA + CKAD, gõ ít khi thi CKAD, quiz). Mỗi chủ đề dạy ở đúng một bài; cuối bài có phần ôn thi (năng lực CKA, thẻ CKAD, link bài tập) và nút bài trước/sau |
 | **Bài tập CKA** [`docs/index.html`](docs/index.html) | 46 lab tự chấm theo lộ trình 10 cấp; mục *Theo domain* xếp lab và 68 bài viết theo từng năng lực của curriculum CKA, kèm đề thi thử 17 câu 120 phút |
-| **Bài tập CKAD** [`docs/ckad.html`](docs/ckad.html) | 42 bài theo 5 domain và từng năng lực của curriculum CKAD v1.37, lời giải và lệnh kiểm tra, đề thi thử 2 giờ |
+| **Bài tập CKAD** [`docs/ckad.html`](docs/ckad.html) | 42 bài theo 5 domain và từng năng lực của curriculum CKAD v1.37, lời giải, script tự chấm, đề thi thử 2 giờ. Chạy trên cluster bằng `./lab ckad start|check|reset <id>` |
 
 Mỗi bài tập có link sang phần lý thuyết tương ứng.
+
+Làm một bài CKAD trên cluster:
+
+```bash
+./lab ckad list                # 42 bài
+./lab ckad start b-adapter     # namespace sạch + tình huống ban đầu + đặt namespace mặc định
+./lab ckad check b-adapter     # ✔ Đạt / ✘ Chưa đạt kèm lý do
+./lab ckad reset b-adapter     # dọn
+```
 
 Nguồn CKAD: [cncf/curriculum](https://github.com/cncf/curriculum), [kubernetes/website](https://github.com/kubernetes/website), [dgkanatsios/CKAD-exercises](https://github.com/dgkanatsios/CKAD-exercises), [bmuschko/ckad-crash-course](https://github.com/bmuschko/ckad-crash-course), [bmuschko/ckad-study-guide](https://github.com/bmuschko/ckad-study-guide). Bài tập viết lại, không chép nguyên văn; chạy lời giải trên cluster: `python3 tools/check_ckad.py`. Kiểm mọi mẫu trong Thư viện YAML (`src/yaml/templates.yaml`): `python3 tools/check_yaml.py`.
 
@@ -212,6 +221,7 @@ src/cka/bank.json       68 bài viết theo năng lực CKA, hiện ở docs/ind
 examples/               ứng dụng mẫu theo best practice: YAML chuẩn, Kustomize, Helm chart
 src/ckad/              curriculum, cheatsheet (vào trang Lý thuyết) và bài tập CKAD; tools/ckad.html, ckad.js dựng docs/ckad.html
 tools/check_ckad.py     chạy lời giải và lệnh kiểm tra của từng bài CKAD trên cluster
+labs-ckad/<id>/         (sinh tự động) setup.sh, check.sh, reset.sh, README.md, SOLUTION.md của từng bài CKAD, dùng qua ./lab ckad
 tools/check_examples.py kiểm tra examples/ bằng server dry-run (tools/minihelm render chart khi không có Helm)
 src/reqflow/            manifest (Traefik, web, catalog, Ingress TLS, NetworkPolicy) và bản bắt gói gốc của bài 4.1 Hành trình một request
 tools/sniff.py          bắt gói kiểu tcpdump bằng Python (AF_PACKET) trên node không có tcpdump

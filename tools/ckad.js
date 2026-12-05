@@ -87,7 +87,10 @@ function openEx(root, id) { const t = $("#" + (root.dataset.view === "ex" ? "ex-
 RENDER.overview = () => {
   const d0 = done();
   return '<header class="vh"><p class="eyebrow">Bài tập CKAD · Kubernetes v1.37 · curriculum CNCF</p><h2>Bài tập theo đề cương CKAD</h2><p class="lead">' + EX.length + " bài viết theo giọng đề thi, xếp đúng 5 domain và từng năng lực của Linux Foundation. Lời giải có lệnh tự kiểm tra; hầu hết đã chạy thử trên cluster.</p></header>" +
-    '<div class="panel col">' + tl(["Chọn một domain, làm lần lượt các bài dưới từng năng lực. Chưa nắm thì bấm <b>Lý thuyết</b> để sang trang Lý thuyết.", "Làm xong thì chạy <b>lệnh kiểm tra</b> rồi tick <b>Đã làm xong</b>; tiến độ lưu trong trình duyệt này.", "Cuối cùng làm <a href=\"#mock\" data-go=\"mock\">đề thi thử 2 giờ</a> bốc 15 task theo tỉ trọng. Thông tin kỳ thi, mẹo làm bài: <a href=\"learn.html#exam\">Lý thuyết 0.2</a>; cheatsheet: <a href=\"learn.html#commands\">Lý thuyết R.2</a>; gõ ít khi thi: <a href=\"learn.html#fast\">Lý thuyết R.3</a>."]) + "</div>" +
+    '<div class="panel col"><h4>Làm một bài thế nào</h4><p class="small" style="margin:0">Cần một cluster (kind 3 node của repo, k3s, minikube đều được) và repo này. Mỗi bài dùng một namespace riêng, nên làm bài nào cũng không đụng bài khác.</p>' +
+    '<div class="codewrap"><pre class="code" data-hl>./lab ckad list                 # 42 bài, id ở cột đầu\n./lab ckad start b-adapter      # 1. tạo namespace sạch, dựng tình huống, đặt namespace mặc định\n./lab ckad hint b-adapter       #    (đọc lại đề và gợi ý trong terminal)\n#                                 2. làm bài bằng kubectl như trong phòng thi\n./lab ckad check b-adapter      # 3. chấm: ✔ Đạt hoặc ✘ Chưa đạt kèm lý do\n./lab ckad reset b-adapter      # 4. dọn namespace và file, trả namespace về default</pre></div>' +
+    '<p class="small muted" style="margin:0">Không có repo: mỗi bài có ô "Dán lệnh chuẩn bị" và ô "Tự chấm" để chạy tay. Bài ghi file vào <code>/opt</code> cần quyền ghi ở đó, như trong phòng thi (<code>sudo -i</code>).</p></div>' +
+    '<div class="panel col">' + tl(["Chọn một domain, làm lần lượt các bài dưới từng năng lực. Chưa nắm thì bấm <b>Lý thuyết</b> để sang trang Lý thuyết.", "Làm xong thì chạy <b>./lab ckad check</b> rồi tick <b>Đã làm xong</b>; tiến độ lưu trong trình duyệt này.", "Cuối cùng làm <a href=\"#mock\" data-go=\"mock\">đề thi thử 2 giờ</a> bốc 15 task theo tỉ trọng. Thông tin kỳ thi, mẹo làm bài: <a href=\"learn.html#exam\">Lý thuyết 0.2</a>; cheatsheet: <a href=\"learn.html#commands\">Lý thuyết R.2</a>; gõ ít khi thi: <a href=\"learn.html#fast\">Lý thuyết R.3</a>."]) + "</div>" +
     '<div class="panel col"><h4>5 domain, tỉ trọng và tiến độ</h4><div class="ck-bars" id="ckBars">' +
     D.map(d => { const xs = EX.filter(e => e.d === d.id), n = xs.filter(e => d0[e.id]).length;
       return '<button type="button" class="ck-bar" data-go="' + d.id + '"><span class="lab"><b>' + esc(d.vi) + "</b><small>" + esc(d.t) + " · " + d.topics.length + " năng lực · " + n + "/" + xs.length + ' bài đã làm</small><span class="track"><i style="background:' + DCOL[d.id] + '" data-w="' + (xs.length ? n / xs.length * 100 : 0) + '"></i></span></span><span class="w">' + d.w + '%</span><span class="m">≈ ' + Math.round(d.w * 1.2) + " phút</span></button>"; }).join("") + "</div>" +
@@ -123,15 +126,27 @@ RENDER.ex = () => '<header class="vh"><p class="eyebrow">Luyện tổng hợp ·
   '<div class="panel col"><div class="chips" id="exDoms"><button type="button" data-ed="all">Tất cả · ' + EX.length + "</button>" + D.map(d => '<button type="button" data-ed="' + d.id + '">' + esc(d.vi) + " · " + EX.filter(e => e.d === d.id).length + "</button>").join("") + '</div>' +
   '<div class="formrow"><div class="seg" role="group" id="exStates"><button type="button" data-es="all">Tất cả</button><button type="button" data-es="todo">Chưa làm</button><button type="button" data-es="done">Đã làm</button></div><input type="search" id="exQ" placeholder="Tìm: job, secret, ingress…" style="flex:1;min-width:200px" aria-label="Tìm bài"></div>' +
   '<div class="ck-prog"><span id="exCount"></span><span class="meter"><i id="exBar"></i></span></div></div><div class="col" id="exList" style="gap:10px"></div>';
+function prepCmd(e) {
+  const L = [];
+  if (e.ns) L.push("kubectl create ns " + e.ns, "kubectl config set-context --current --namespace=" + e.ns);
+  if (e.setup) L.push('S=""; [ "$(id -u)" = 0 ] || S=sudo; mkd() { $S mkdir -p "$1"; $S chown "$(id -u):$(id -g)" "$1"; }', "alias k=kubectl", e.setup.trim());
+  return L.join("\n");
+}
+function startBlock(e) {
+  return '<div class="ck-start"><div class="ck-steps"><span><b>1</b> Bắt đầu</span><code>./lab ckad start ' + e.id + '</code><span><b>2</b> Làm đề bên dưới</span><span><b>3</b> Chấm</span><code>./lab ckad check ' + e.id + '</code><span><b>4</b> Dọn</span><code>./lab ckad reset ' + e.id + "</code></div>" +
+    '<p class="small muted" style="margin:0">' + (e.setup ? "Bước 1 tạo namespace sạch <b>và dựng sẵn tình huống mà đề nói tới</b>, rồi đặt namespace mặc định." : "Bước 1 tạo namespace sạch" + (e.ns ? " <code>" + e.ns + "</code>" : "") + " và đặt nó làm namespace mặc định; đề không cần dựng gì trước.") + "</p>" +
+    (e.ns || e.setup ? det("Không dùng repo? Dán lệnh chuẩn bị này thay cho bước 1", code(prepCmd(e))) : "") + "</div>";
+}
 function exItem(e, open, pre) {
   const pill = pre === "dx-" ? "" : domPill(e.d);
   const d = done()[e.id], tested = e.test !== false, t = DM[e.d].topics[e.tp];
   return '<details class="ck-ex' + (d ? " done" : "") + '" id="' + (pre || "ex-") + e.id + '"' + (open ? " open" : "") + '><summary>' + pill + '<span class="t">' + esc(e.title) + '</span><span class="mins">' + e.mins + " phút</span></summary><div class=\"body\">" +
+    startBlock(e) +
     '<div class="task">' + esc(e.task.trim()) + "</div>" +
     '<div class="controls" style="margin:0"><button type="button" class="btn" data-hint>Gợi ý</button><label class="check"><input type="checkbox" data-done="' + e.id + '"' + (d ? " checked" : "") + '> Đã làm xong</label>' +
     (tested ? '<span class="ck-badge ok" title="tools/check_ckad.py">lời giải đã chạy thử trên cluster</span>' : '<span class="ck-badge no">cần podman/Helm: chưa chạy tự động</span>') + "</div>" +
     '<div class="hint" hidden data-hintbox>' + esc(e.hint) + "</div>" +
-    det("Lời giải", code(e.sol)) + det("Tự chấm (script, không phải đề)", '<p class="small muted" style="margin:0 0 6px">Đây là script chấm bài, không phải đề: bạn không cần hiểu hay tự viết nó. Làm xong thì dán vào terminal; không in lỗi và mã thoát 0 (<code>echo $?</code>) là đạt.</p>' + code(e.check)) +
+    det("Lời giải", code(e.sol)) + det("Tự chấm (script, không phải đề)", '<p class="small muted" style="margin:0 0 6px">Đây là script chấm bài, không phải đề: bạn không cần hiểu hay tự viết nó. Có repo thì chạy <code>./lab ckad check ' + e.id + '</code>; không thì dán đoạn dưới vào terminal, không in lỗi và <code>echo $?</code> ra 0 là đạt.</p>' + code(e.check)) +
     '<div class="ck-links"><span class="small muted">Năng lực: ' + esc(t.t) + "</span>" + theoryLink(e.d, e.tp) + e.src.map(srcChip).join("") + "</div></div></details>";
 }
 function exWire(sec, after) {
@@ -195,7 +210,7 @@ function mockRender() {
   h += m.ids.map((id, i) => {
     const e = EX.find(x => x.id === id), r = m.res[id];
     return '<div class="ck-mtask' + (r ? " " + r : "") + '"><div class="hd"><span class="ck-dom dom-' + e.d + '">' + (i + 1) + "</span><b>" + esc(e.title) + '</b><span class="mins small muted">' + e.mins + " điểm</span></div>" +
-      '<div class="task" style="white-space:pre-line;font-size:14px">' + esc(e.task.trim()) + "</div>" + det("Tự chấm (script, không phải đề)", '<p class="small muted" style="margin:0 0 6px">Đây là script chấm bài, không phải đề: bạn không cần hiểu hay tự viết nó. Làm xong thì dán vào terminal; không in lỗi và mã thoát 0 (<code>echo $?</code>) là đạt.</p>' + code(e.check)) + det("Lời giải", code(e.sol)) +
+      '<div class="task" style="white-space:pre-line;font-size:14px">' + esc(e.task.trim()) + "</div>" + det("Tự chấm (script, không phải đề)", '<p class="small muted" style="margin:0 0 6px">Đây là script chấm bài, không phải đề: bạn không cần hiểu hay tự viết nó. Có repo thì chạy <code>./lab ckad check ' + e.id + '</code>; không thì dán đoạn dưới vào terminal, không in lỗi và <code>echo $?</code> ra 0 là đạt.</p>' + code(e.check)) + det("Lời giải", code(e.sol)) +
       '<div class="controls" style="margin:0"><button class="btn" type="button" data-mr="pass" data-id="' + id + '"' + (r === "pass" ? ' aria-pressed="true"' : "") + ">✓ Đạt</button><button class=\"btn\" type=\"button\" data-mr=\"fail\" data-id=\"" + id + '"' + (r === "fail" ? ' aria-pressed="true"' : "") + ">✕ Chưa đạt</button></div></div>";
   }).join("");
   box.innerHTML = h; addCopies(box);

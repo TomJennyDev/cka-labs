@@ -9,7 +9,7 @@ Bài dùng namespace ck-*; script xóa các namespace này trước và sau khi 
 import os, subprocess, sys, tempfile, time, yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRE = "set -e\nshopt -s expand_aliases\nalias k=kubectl\n"
+PRE = "set -e\nshopt -s expand_aliases\nalias k=kubectl\nS=\"\"; [ \"$(id -u)\" = 0 ] || S=sudo\nmkd() { $S mkdir -p \"$1\"; $S chown \"$(id -u):$(id -g)\" \"$1\"; }\n"
 
 
 def sh(script, cwd=None, timeout=300):

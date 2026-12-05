@@ -285,6 +285,8 @@ def main():
         ck["exercises"] = yaml.safe_load(f)
     with open(os.path.join(ROOT, "src", "ckad", "cheat.yaml"), encoding="utf-8") as f:
         ck["cheat"] = yaml.safe_load(f)
+    import ckad_labs
+    ckad_labs.build(ROOT, ck["exercises"], ck.get("domains", []))
     data["bank"] = bank
     with open(os.path.join(ROOT, "tools", "guide.html"), encoding="utf-8") as f:
         tpl = f.read()

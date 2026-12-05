@@ -14,6 +14,9 @@
     2. Build image tên web:1.0 bằng podman (hoặc docker).
     3. Gắn thêm tag registry.lab:5000/web:1.0 và lưu image web:1.0 ra file /opt/web-1.0.tar.
   hint: "podman build -t, podman tag, podman save -o"
+  setup: |
+    mkd /opt/web
+    echo '<h1>web 1.0</h1>' > /opt/web/index.html
   sol: |
     cd /opt/web
     cat > Dockerfile <<'EOF'
@@ -490,6 +493,10 @@
     Trên cluster có release bị kẹt ở trạng thái pending-install hoặc failed. Tìm chúng ở mọi namespace,
     ghi tên release và namespace vào /opt/broken-releases.txt rồi gỡ chúng.
   hint: "helm list -A --pending --failed; helm uninstall -n"
+  setup: |
+    helm create /tmp/ck-bad >/dev/null
+    helm install stuck /tmp/ck-bad -n ck-helm --create-namespace --set image.tag=khong-ton-tai --wait --timeout 20s >/dev/null 2>&1 || true
+    helm list -n ck-helm -a
   sol: |
     helm list -A --pending --failed
     helm list -A --pending --failed -o json | jq -r '.[] | "\(.name) \(.namespace)"' > /opt/broken-releases.txt
@@ -508,6 +515,10 @@
     Tạo overlay /opt/kz/overlays/prod: namespace ck-kz, tiền tố tên prod-, 3 replicas, image nginx:1.28,
     thêm ConfigMap web-cfg sinh ra từ MODE=prod. Áp overlay lên cluster.
   hint: "kustomization.yaml: resources, namespace, namePrefix, replicas, images, configMapGenerator; k apply -k"
+  setup: |
+    mkd /opt/kz/base
+    k create deploy web --image=nginx:1.27 --dry-run=client -o yaml > /opt/kz/base/deployment.yaml
+    echo 'resources: [deployment.yaml]' > /opt/kz/base/kustomization.yaml
   sol: |
     mkdir -p /opt/kz/base /opt/kz/overlays/prod
     k create deploy web --image=nginx:1.27 --dry-run=client -o yaml > /opt/kz/base/deployment.yaml
@@ -541,6 +552,9 @@
     Viết kustomization.yaml sinh Secret api-secret từ DB_PASS=s3cr3t và patch Deployment
     để container nginx nhận biến DB_PASS từ Secret đó. Áp vào namespace ck-kz2.
   hint: "secretGenerator; patches với target kind Deployment; tên Secret được tự thêm hậu tố hash và tự sửa ở chỗ tham chiếu"
+  setup: |
+    mkd /opt/kz2
+    k create deploy api --image=nginx:1.27 --dry-run=client -o yaml > /opt/kz2/deployment.yaml
   sol: |
     mkdir -p /opt/kz2 && cd /opt/kz2
     k create deploy api --image=nginx:1.27 --dry-run=client -o yaml > deployment.yaml
@@ -600,6 +614,21 @@
     File /opt/hpa-old.yaml dùng apiVersion autoscaling/v2beta2 cho HorizontalPodAutoscaler web (min 1, max 4, CPU 60%)
     nên apply báo lỗi. Tìm apiVersion còn phục vụ, sửa file và áp vào namespace ck-api (Deployment web có sẵn).
   hint: "k api-resources | grep -i horizontal; k explain hpa.spec.metrics --api-version=autoscaling/v2"
+  setup: |
+    k create deploy web -n ck-api --image=nginx:1.27
+    cat > /tmp/hpa-old.yaml <<'EOF'
+    apiVersion: autoscaling/v2beta2
+    kind: HorizontalPodAutoscaler
+    metadata: {name: web}
+    spec:
+      scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: web}
+      minReplicas: 1
+      maxReplicas: 4
+      metrics:
+        - type: Resource
+          resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+    EOF
+    $S cp /tmp/hpa-old.yaml /opt/hpa-old.yaml
   sol: |
     k config set-context --current --namespace=ck-api
     k create deploy web --image=nginx:1.27 2>/dev/null || true
@@ -760,6 +789,9 @@
     Pod app trong ck-debug dùng image không có shell. Gắn một container gỡ lỗi busybox:1.36 dùng chung
     namespace tiến trình với container app để xem các tiến trình đang chạy.
   hint: "k debug -it <pod> --image=… --target=<container>"
+  setup: |
+    k run app -n ck-debug --image=registry.k8s.io/pause:3.10
+    k wait -n ck-debug --for=condition=Ready pod/app --timeout=90s
   sol: |
     k debug -it app -n ck-debug --image=busybox:1.36 --target=app -- sh
     # trong shell: ps aux   (thấy tiến trình của container app)
